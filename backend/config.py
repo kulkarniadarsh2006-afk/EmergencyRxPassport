@@ -48,6 +48,10 @@ class Settings:
     TESTING_MODE_ENABLED: bool = (
         os.getenv("TESTING_MODE_ENABLED", "false").lower() == "true"
     )
+    # Optional import of user-provided ML case histories (disabled by default on local launch)
+    AUTO_IMPORT_ML_PATIENTS: bool = (
+        os.getenv("AUTO_IMPORT_ML_PATIENTS", "false").lower() == "true"
+    )
 
     # Optional server-side keys for Maps / Time / Authorized Blood Inventory Sync (never exposed to frontend)
     GOOGLE_MAPS_API_KEY: str = os.getenv("GOOGLE_MAPS_API_KEY", "").strip()

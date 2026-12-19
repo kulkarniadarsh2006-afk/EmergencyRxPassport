@@ -6,6 +6,7 @@ from backend.database import db
 from backend.schemas.patient import BiometricEnrollRequest, PatientCreate, PatientUpdate
 from backend.security.audit import record_audit_log
 from backend.security.auth import get_current_user, require_roles
+from backend.services.ml_patient_importer import import_ml_patient_cases
 from backend.services.patient_service import (
     enroll_patient_biometric_simulation,
     get_patient_full_profile,
@@ -52,6 +53,24 @@ def create_patient(
         request=request,
     )
     return profile
+
+
+@router.post("/import-ml-cases")
+def import_user_ml_patient_cases(
+    request: Request,
+    current_user: Dict[str, Any] = Depends(require_roles(["admin"])),
+) -> Dict[str, Any]:
+    """Register all 100 user-provided ML patient case records idempotently."""
+    summary = import_ml_patient_cases(actor=current_user)
+    record_audit_log(
+        action="ML_PATIENTS_IMPORTED",
+        resource_type="patient",
+        user=current_user,
+        resource_id="ML-DATASET-100",
+        details=f"Imported {summary['imported']} ML patient(s), skipped {summary['skipped']}",
+        request=request,
+    )
+    return summary
 
 
 @router.get("/{patient_id}")

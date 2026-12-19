@@ -601,3 +601,30 @@ def test_emergency_blood_finder_workflow(client: TestClient):
     assert s_res.status_code == 200
     assert s_res.json()["status"] == "Blood arranged"
     assert len(s_res.json()["updates"]) >= 3
+
+
+def test_ml_patient_importer_idempotent(client: TestClient):
+    """Verify explicit admin ML case import registers 100 patients with biometric enrollment idempotently."""
+    admin_token = _login(client, "admin", settings.DEFAULT_ADMIN_PASSWORD)
+    paramedic_token = _login(client, "paramedic", settings.DEFAULT_PARAMEDIC_PASSWORD)
+    a_headers = {"Authorization": f"Bearer {admin_token}"}
+    p_headers = {"Authorization": f"Bearer {paramedic_token}"}
+
+    # Paramedic cannot trigger bulk import
+    assert client.post("/api/patients/import-ml-cases", headers=p_headers).status_code == 403
+
+    res1 = client.post("/api/patients/import-ml-cases", headers=a_headers)
+    assert res1.status_code == 200
+    data1 = res1.json()
+    assert data1["imported"] == 100
+    assert data1["skipped"] == 0
+
+    # Re-running skips all 100 cleanly (zero duplicates)
+    res2 = client.post("/api/patients/import-ml-cases", headers=a_headers)
+    assert res2.status_code == 200
+    assert res2.json()["imported"] == 0
+    assert res2.json()["skipped"] == 100
+
+    # All 100 are enrolled for simulated biometric identification
+    cands = client.get("/api/biometric/enrolled-candidates", headers=p_headers).json()
+    assert cands["total"] == 100

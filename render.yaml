@@ -23,5 +23,7 @@ services:
         generateValue: true
       - key: TESTING_MODE_ENABLED
         value: "false"
+      - key: AUTO_IMPORT_ML_PATIENTS
+        value: "true"
       - key: BLOOD_FINDER_TIMEZONE
         value: Asia/Kolkata

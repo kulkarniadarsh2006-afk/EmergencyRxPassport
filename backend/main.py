@@ -10,14 +10,17 @@ from backend.config import BASE_DIR, settings
 from backend.database import db
 from backend.routes import auth, biometric, blood_finder, dashboard, emergency, hospitals, patients, settings as settings_routes
 from backend.security.auth import ensure_default_system_users
+from backend.services.ml_patient_importer import import_ml_patient_cases
 
 FRONTEND_DIR = BASE_DIR / "frontend"
 
 
 def initialize_application() -> None:
-    """Initialize relational schema and operational staff accounts (never patient data)."""
+    """Initialize relational schema and operational staff accounts (never patient data by default)."""
     db.init_schema()
     ensure_default_system_users()
+    if settings.AUTO_IMPORT_ML_PATIENTS and db.count_rows("patients") == 0:
+        import_ml_patient_cases()
 
 
 @asynccontextmanager
