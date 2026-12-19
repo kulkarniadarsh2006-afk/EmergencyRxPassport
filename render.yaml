@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: emergencyrx-passport
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: APP_NAME
+        value: EmergencyRx Passport
+      - key: APP_ENV
+        value: production
+      - key: DB_MODE
+        value: sqlite
+      - key: SQLITE_DB_PATH
+        value: database/emergencyrx.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        generateValue: true
+      - key: TESTING_MODE_ENABLED
+        value: "false"
+      - key: BLOOD_FINDER_TIMEZONE
+        value: Asia/Kolkata
