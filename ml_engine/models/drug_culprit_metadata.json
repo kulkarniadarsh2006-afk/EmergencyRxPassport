@@ -1,0 +1,22 @@
+{
+  "model_name": "Drug_Reaction_Culprit_Attribution",
+  "selected_architecture": "FeatureUnion(Word+Char TF-IDF) + Balanced LogisticRegression",
+  "drug_catalog_count": 164,
+  "training_rows": 8470,
+  "classes": [
+    "allergic_hypersensitivity",
+    "not_involved",
+    "pharmacological_risk"
+  ],
+  "held_out_metrics": {
+    "accuracy": 0.9841,
+    "macro_f1": 0.9644,
+    "allergic_hypersensitivity_f1": 0.9871,
+    "pharmacological_risk_f1": 0.916,
+    "not_involved_f1": 0.9901
+  },
+  "data_sources": [
+    "100 Common Drugs \u2014 Uses and Side Effects.csv",
+    "emergency_and_general_drug_reference.csv"
+  ]
+}

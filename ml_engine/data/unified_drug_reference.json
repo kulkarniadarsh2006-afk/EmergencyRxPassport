@@ -1,0 +1,2818 @@
+{
+  "drug_count": 164,
+  "common_csv_parsed": 100,
+  "emergency_csv_unique": 114,
+  "drugs": [
+    {
+      "key": "activated charcoal",
+      "drug_name": "Activated charcoal",
+      "category": "Poisoning & overdose",
+      "drug_class": "Gastrointestinal adsorbent",
+      "uses": "Selected ingestions when indicated and airway protected",
+      "common_adverse_effects": "Nausea, vomiting, constipation",
+      "allergic_reactions": "Allergy uncommon",
+      "serious_risks": "Aspiration can be life-threatening; ineffective for some substances",
+      "routes": "Oral / enteral suspension",
+      "clinical_notes": "Use only for appropriate toxin/exposure and under poison-management protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "adenosine",
+      "drug_name": "Adenosine",
+      "category": "Cardiac emergencies",
+      "drug_class": "Antiarrhythmic",
+      "uses": "Selected regular narrow-complex supraventricular tachycardia",
+      "common_adverse_effects": "Flushing, chest pressure, breathlessness, transient discomfort",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Bronchospasm; conduction block; transient asystole",
+      "routes": "Rapid IV bolus",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "adrenaline",
+      "drug_name": "Adrenaline (epinephrine)",
+      "category": "Allergy & anaphylaxis",
+      "drug_class": "Sympathomimetic",
+      "uses": "First-line treatment for anaphylaxis; selected cardiac arrest protocols",
+      "common_adverse_effects": "Palpitations, tremor, anxiety, headache",
+      "allergic_reactions": "Not a typical allergen; rare hypersensitivity to formulation ingredients",
+      "serious_risks": "Arrhythmia, hypertension; dosing/route errors can be dangerous",
+      "routes": "IM auto-injector or ampoule; IV only in specific monitored protocols",
+      "clinical_notes": "For anaphylaxis, adrenaline is first-line; antihistamines/steroids do not replace it.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "aminophylline",
+      "drug_name": "Aminophylline",
+      "category": "Respiratory emergencies",
+      "drug_class": "Methylxanthine bronchodilator",
+      "uses": "Selected severe respiratory conditions when specifically indicated",
+      "common_adverse_effects": "Nausea, vomiting, tremor, insomnia",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Narrow therapeutic range; arrhythmias and seizures",
+      "routes": "IV; oral (product-specific)",
+      "clinical_notes": "Oxygen should be titrated to an appropriate target; follow local oxygen protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "amiodarone",
+      "drug_name": "Amiodarone",
+      "category": "Cardiac emergencies",
+      "drug_class": "Class III antiarrhythmic",
+      "uses": "Selected serious atrial and ventricular arrhythmias",
+      "common_adverse_effects": "Nausea, bradycardia, photosensitivity (long-term)",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "QT prolongation, hypotension; thyroid, lung and liver toxicity",
+      "routes": "IV; oral",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "anti-snake venom",
+      "drug_name": "Anti-snake venom (ASV)",
+      "category": "Poisoning & overdose",
+      "drug_class": "Antivenom immunoglobulin",
+      "uses": "Snake envenomation from medically significant species",
+      "common_adverse_effects": "Nausea, itching, rash",
+      "allergic_reactions": "Anaphylaxis; delayed serum sickness",
+      "serious_risks": "Severe acute hypersensitivity; administration requires trained team and monitoring",
+      "routes": "IV infusion",
+      "clinical_notes": "Use only for appropriate toxin/exposure and under poison-management protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "aspirin",
+      "drug_name": "Aspirin",
+      "category": "Cardiac emergencies",
+      "drug_class": "Antiplatelet / NSAID",
+      "uses": "Suspected acute coronary syndrome; secondary cardiovascular prevention; Antiplatelet (cardioprotection), mild pain/fever",
+      "common_adverse_effects": "Dyspepsia, bruising; GI bleeding, dyspepsia, tinnitus (high dose)",
+      "allergic_reactions": "Urticaria, angioedema, bronchospasm",
+      "serious_risks": "GI/intracranial bleeding; severe hypersensitivity",
+      "routes": "Oral",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "atorvastatin",
+      "drug_name": "Atorvastatin",
+      "category": "Cardiac emergencies",
+      "drug_class": "Statin",
+      "uses": "Dyslipidaemia and cardiovascular risk reduction; Hyperlipidemia, ASCVD risk reduction",
+      "common_adverse_effects": "Muscle aches, GI symptoms; Myalgia, mild transaminase elevation, GI upset",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Rare myopathy/rhabdomyolysis; liver injury",
+      "routes": "Oral",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "atropine",
+      "drug_name": "Atropine",
+      "category": "Cardiac emergencies",
+      "drug_class": "Antimuscarinic",
+      "uses": "Symptomatic bradycardia; selected poisonings",
+      "common_adverse_effects": "Dry mouth, blurred vision, urinary retention",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Tachyarrhythmias, confusion, hyperthermia",
+      "routes": "IV; IM; other product-specific routes",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "budesonide",
+      "drug_name": "Budesonide",
+      "category": "Respiratory emergencies",
+      "drug_class": "Corticosteroid",
+      "uses": "Airway inflammation; asthma maintenance; selected exacerbation protocols; Maintenance asthma/COPD, allergic rhinitis",
+      "common_adverse_effects": "Hoarseness, oral candidiasis; Oral candidiasis, dysphonia, nasal irritation",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Adrenal suppression with prolonged/high exposure",
+      "routes": "Inhaled; nebulised; oral formulations",
+      "clinical_notes": "Oxygen should be titrated to an appropriate target; follow local oxygen protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "calcium gluconate",
+      "drug_name": "Calcium gluconate",
+      "category": "Poisoning & overdose",
+      "drug_class": "Electrolyte replacement / membrane stabiliser",
+      "uses": "Selected hyperkalaemia, hypocalcaemia and toxicology emergencies",
+      "common_adverse_effects": "Flushing, local irritation",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Extravasation injury, arrhythmias if administered improperly",
+      "routes": "IV",
+      "clinical_notes": "Use only for appropriate toxin/exposure and under poison-management protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "cetirizine",
+      "drug_name": "Cetirizine",
+      "category": "Allergy & anaphylaxis",
+      "drug_class": "Second-generation H1 antihistamine",
+      "uses": "Urticaria and allergic rhinitis; Allergic rhinitis, urticaria",
+      "common_adverse_effects": "Mild drowsiness, dry mouth; Somnolence, dry mouth, fatigue",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Severe reactions are rare",
+      "routes": "Oral",
+      "clinical_notes": "For anaphylaxis, adrenaline is first-line; antihistamines/steroids do not replace it.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "chlorpheniramine",
+      "drug_name": "Chlorpheniramine",
+      "category": "Allergy & anaphylaxis",
+      "drug_class": "First-generation H1 antihistamine",
+      "uses": "Allergic symptoms and urticaria",
+      "common_adverse_effects": "Drowsiness, dry mouth",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Sedation, anticholinergic effects",
+      "routes": "Oral; IM; IV",
+      "clinical_notes": "For anaphylaxis, adrenaline is first-line; antihistamines/steroids do not replace it.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "clarithromycin",
+      "drug_name": "Clarithromycin",
+      "category": "2. Antibiotics & Antimicrobials",
+      "drug_class": "Macrolide / lincosamide antibiotic",
+      "uses": "Respiratory infections, H. pylori regimens",
+      "common_adverse_effects": "Altered taste, GI upset, QT prolongation",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "QT prolongation and arrhythmia risk",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "High",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "clopidogrel",
+      "drug_name": "Clopidogrel",
+      "category": "Cardiac emergencies",
+      "drug_class": "P2Y12 antiplatelet",
+      "uses": "Acute coronary syndrome and prevention of atherothrombotic events; ACS, PCI/stents, stroke prevention",
+      "common_adverse_effects": "Bruising, dyspepsia; Bleeding, bruising, dyspepsia",
+      "allergic_reactions": "Rash, urticaria",
+      "serious_risks": "Bleeding; rare thrombotic thrombocytopenic purpura",
+      "routes": "Oral",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "dexamethasone",
+      "drug_name": "Dexamethasone",
+      "category": "Respiratory emergencies",
+      "drug_class": "Corticosteroid",
+      "uses": "Selected inflammatory conditions, croup and other protocol-based indications",
+      "common_adverse_effects": "Insomnia, mood changes, raised glucose",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Immunosuppression, hyperglycaemia, GI risks",
+      "routes": "Oral; IV; IM",
+      "clinical_notes": "Oxygen should be titrated to an appropriate target; follow local oxygen protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "diazepam",
+      "drug_name": "Diazepam",
+      "category": "Neurological emergencies",
+      "drug_class": "Benzodiazepine",
+      "uses": "Seizures, muscle spasm and selected anxiety indications",
+      "common_adverse_effects": "Sedation, dizziness",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Respiratory depression, dependence, hypotension",
+      "routes": "IV; rectal; oral",
+      "clinical_notes": "Sedating antiseizure medicines require airway and respiratory monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "diclofenac",
+      "drug_name": "Diclofenac",
+      "category": "Trauma & bleeding",
+      "drug_class": "NSAID",
+      "uses": "Pain and inflammation; Musculoskeletal pain, arthritis, acute injury",
+      "common_adverse_effects": "Dyspepsia, nausea; Epigastric pain, GI ulcers, elevated transaminases, edema",
+      "allergic_reactions": "Urticaria, angioedema, bronchospasm in NSAID-sensitive patients",
+      "serious_risks": "GI bleeding, kidney injury, cardiovascular risk",
+      "routes": "Oral; topical; IM; IV (product-specific)",
+      "clinical_notes": "Avoid in relevant NSAID hypersensitivity; assess bleeding and renal risks.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "diphenhydramine",
+      "drug_name": "Diphenhydramine",
+      "category": "Allergy & anaphylaxis",
+      "drug_class": "First-generation H1 antihistamine",
+      "uses": "Allergic symptoms; other selected indications",
+      "common_adverse_effects": "Drowsiness, dry mouth",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Anticholinergic toxicity, cardiac effects in overdose",
+      "routes": "Oral; IM; IV",
+      "clinical_notes": "For anaphylaxis, adrenaline is first-line; antihistamines/steroids do not replace it.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "dobutamine",
+      "drug_name": "Dobutamine",
+      "category": "Cardiac emergencies",
+      "drug_class": "Inotrope",
+      "uses": "Selected low-output cardiac states",
+      "common_adverse_effects": "Nausea, headache",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Tachyarrhythmias, myocardial ischaemia, hypotension or hypertension",
+      "routes": "IV infusion",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "fentanyl",
+      "drug_name": "Fentanyl",
+      "category": "Trauma & bleeding",
+      "drug_class": "Opioid analgesic",
+      "uses": "Severe pain; procedural analgesia",
+      "common_adverse_effects": "Nausea, vomiting, dizziness",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Respiratory depression, chest-wall rigidity (rapid/high exposure), sedation",
+      "routes": "IV; transmucosal; transdermal (formulation-specific)",
+      "clinical_notes": "Requires monitoring; formulations are not interchangeable.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "furosemide",
+      "drug_name": "Furosemide",
+      "category": "Cardiac emergencies",
+      "drug_class": "Loop diuretic",
+      "uses": "Fluid overload, oedema and selected pulmonary oedema; Acute/chronic edema, pulmonary edema, heart failure",
+      "common_adverse_effects": "Frequent urination, dizziness; Hypokalemia, dehydration, ototoxicity (high/rapid IV)",
+      "allergic_reactions": "Rare hypersensitivity; sulfonamide-related reactions possible",
+      "serious_risks": "Dehydration, electrolyte depletion, kidney injury, ototoxicity at high exposure",
+      "routes": "Oral; IV; IM",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "glipizide",
+      "drug_name": "Glipizide",
+      "category": "5. Diabetes & Endocrine",
+      "drug_class": "Sulfonylurea",
+      "uses": "Type 2 diabetes",
+      "common_adverse_effects": "Hypoglycemia, dizziness, weight gain",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Severe hypoglycemia; altered mental status or unconsciousness",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "High",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "hydrocortisone",
+      "drug_name": "Hydrocortisone",
+      "category": "Respiratory emergencies",
+      "drug_class": "Corticosteroid",
+      "uses": "Selected severe allergic/inflammatory conditions and adrenal crisis",
+      "common_adverse_effects": "Raised glucose, fluid retention",
+      "allergic_reactions": "Rare allergy to drug or formulation excipients",
+      "serious_risks": "Infection risk, hyperglycaemia; not first-line replacement for adrenaline in anaphylaxis",
+      "routes": "IV; IM; oral; topical",
+      "clinical_notes": "Oxygen should be titrated to an appropriate target; follow local oxygen protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "hydroxocobalamin",
+      "drug_name": "Hydroxocobalamin",
+      "category": "Poisoning & overdose",
+      "drug_class": "Cyanide antidote",
+      "uses": "Suspected cyanide poisoning",
+      "common_adverse_effects": "Red skin/urine, hypertension, nausea",
+      "allergic_reactions": "Hypersensitivity possible",
+      "serious_risks": "Interference with some laboratory tests; hypertension",
+      "routes": "IV",
+      "clinical_notes": "Use only for appropriate toxin/exposure and under poison-management protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "hydroxyzine",
+      "drug_name": "Hydroxyzine",
+      "category": "7. Respiratory, Cough & Allergy",
+      "drug_class": "H1 antihistamine",
+      "uses": "Pruritus/urticaria, short-term anxiety",
+      "common_adverse_effects": "Sedation, anticholinergic dry mouth, QT risk",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "QT prolongation and arrhythmia risk",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "High",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ibuprofen",
+      "drug_name": "Ibuprofen",
+      "category": "Trauma & bleeding",
+      "drug_class": "NSAID",
+      "uses": "Pain, fever and inflammation; Pain, fever, inflammation, arthritis",
+      "common_adverse_effects": "Dyspepsia, nausea; Dyspepsia, GI irritation, nausea, dizziness",
+      "allergic_reactions": "Urticaria, angioedema, bronchospasm",
+      "serious_risks": "GI bleeding, kidney injury, cardiovascular risk",
+      "routes": "Oral; topical",
+      "clinical_notes": "NSAID cross-sensitivity may occur.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "insulin aspart",
+      "drug_name": "Insulin Aspart",
+      "category": "5. Diabetes & Endocrine",
+      "drug_class": "Insulin",
+      "uses": "Prandial glucose control",
+      "common_adverse_effects": "Hypoglycemia, edema/weight gain",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Severe hypoglycemia; altered mental status or unconsciousness",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "High",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "insulin lispro",
+      "drug_name": "Insulin Lispro",
+      "category": "5. Diabetes & Endocrine",
+      "drug_class": "Insulin",
+      "uses": "Prandial (mealtime) glucose control",
+      "common_adverse_effects": "Hypoglycemia, injection-site reactions",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Severe hypoglycemia; altered mental status or unconsciousness",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "High",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ipratropium",
+      "drug_name": "Ipratropium",
+      "category": "Respiratory emergencies",
+      "drug_class": "Short-acting antimuscarinic bronchodilator",
+      "uses": "Bronchospasm, especially COPD; adjunct in severe asthma",
+      "common_adverse_effects": "Dry mouth, cough",
+      "allergic_reactions": "Rare hypersensitivity; caution with atropine-like compounds",
+      "serious_risks": "Paradoxical bronchospasm; eye exposure can precipitate glaucoma in susceptible people",
+      "routes": "Inhaled/nebulised",
+      "clinical_notes": "Oxygen should be titrated to an appropriate target; follow local oxygen protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "ketamine",
+      "drug_name": "Ketamine",
+      "category": "Trauma & bleeding",
+      "drug_class": "Dissociative anaesthetic / analgesic",
+      "uses": "Procedural sedation, anaesthesia and selected analgesia",
+      "common_adverse_effects": "Nausea, dizziness, emergence reactions",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Airway/respiratory events can occur; increased BP/heart rate; laryngospasm is uncommon",
+      "routes": "IV; IM; other specialist formulations",
+      "clinical_notes": "Use under trained-clinician protocol with monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "ketorolac",
+      "drug_name": "Ketorolac",
+      "category": "Trauma & bleeding",
+      "drug_class": "NSAID analgesic",
+      "uses": "Short-term treatment of acute pain",
+      "common_adverse_effects": "Nausea, dyspepsia",
+      "allergic_reactions": "NSAID hypersensitivity, urticaria, bronchospasm",
+      "serious_risks": "GI ulcer/bleeding, renal injury; duration-related risks",
+      "routes": "Oral; IM; IV",
+      "clinical_notes": "Short-term use only; assess bleeding, renal function and contraindications.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "levetiracetam",
+      "drug_name": "Levetiracetam",
+      "category": "Neurological emergencies",
+      "drug_class": "Antiseizure medicine",
+      "uses": "Epilepsy and seizure control",
+      "common_adverse_effects": "Somnolence, dizziness, irritability",
+      "allergic_reactions": "Rash; rare severe hypersensitivity",
+      "serious_risks": "Mood/behaviour changes; rare severe skin reactions",
+      "routes": "Oral; IV",
+      "clinical_notes": "Sedating antiseizure medicines require airway and respiratory monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "levocetirizine",
+      "drug_name": "Levocetirizine",
+      "category": "Allergy & anaphylaxis",
+      "drug_class": "Second-generation H1 antihistamine",
+      "uses": "Urticaria and allergic rhinitis; Allergic rhinitis, chronic urticaria",
+      "common_adverse_effects": "Drowsiness, fatigue; Drowsiness, fatigue, nasopharyngitis",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Severe reactions are rare",
+      "routes": "Oral",
+      "clinical_notes": "For anaphylaxis, adrenaline is first-line; antihistamines/steroids do not replace it.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "lidocaine",
+      "drug_name": "Lidocaine (lignocaine)",
+      "category": "Trauma & bleeding",
+      "drug_class": "Local anaesthetic; class IB antiarrhythmic",
+      "uses": "Local anaesthesia; selected ventricular arrhythmias",
+      "common_adverse_effects": "Numbness, dizziness",
+      "allergic_reactions": "True allergy is uncommon; reactions may be to preservatives or other ingredients",
+      "serious_risks": "Systemic toxicity can cause seizures, CNS depression and cardiac arrhythmias",
+      "routes": "Local infiltration; topical; IV for selected indications",
+      "clinical_notes": "Different formulations and concentrations are not interchangeable.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "lorazepam",
+      "drug_name": "Lorazepam",
+      "category": "Neurological emergencies",
+      "drug_class": "Benzodiazepine",
+      "uses": "Acute seizure management; selected anxiety indications; Anxiety, status epilepticus, procedural sedation",
+      "common_adverse_effects": "Sedation, dizziness; Sedation, respiratory depression (high/IV), dependence",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Respiratory depression, hypotension",
+      "routes": "IV; IM; oral",
+      "clinical_notes": "Sedating antiseizure medicines require airway and respiratory monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "magnesium sulfate",
+      "drug_name": "Magnesium sulfate",
+      "category": "Obstetric emergencies",
+      "drug_class": "Electrolyte / anticonvulsant",
+      "uses": "Prevention and treatment of eclamptic seizures; selected other indications",
+      "common_adverse_effects": "Flushing, nausea, warmth",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Toxicity can cause loss of reflexes, respiratory depression and cardiac arrest",
+      "routes": "IV; IM (protocol-specific)",
+      "clinical_notes": "Obstetric medicines require indication-specific protocols and maternal monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "medical oxygen",
+      "drug_name": "Medical oxygen",
+      "category": "Respiratory emergencies",
+      "drug_class": "Medical gas",
+      "uses": "Hypoxaemia and respiratory support",
+      "common_adverse_effects": "Dryness/irritation with prolonged use",
+      "allergic_reactions": "Not a typical allergen",
+      "serious_risks": "Excess oxygen can be harmful in some patients; fire-supporting gas",
+      "routes": "Inhaled via appropriate delivery device",
+      "clinical_notes": "Oxygen should be titrated to an appropriate target; follow local oxygen protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "meloxicam",
+      "drug_name": "Meloxicam",
+      "category": "1. Pain Relief, Fever & Anti-inflammatory (NSAIDs / Analgesics)",
+      "drug_class": "NSAID",
+      "uses": "Osteoarthritis, rheumatoid arthritis",
+      "common_adverse_effects": "Indigestion, diarrhea, upper respiratory symptoms",
+      "allergic_reactions": "Urticaria, angioedema, bronchospasm in NSAID-sensitive patients",
+      "serious_risks": "GI bleeding, kidney injury, cardiovascular risk",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "High",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "methylergometrine",
+      "drug_name": "Methylergometrine (methylergonovine)",
+      "category": "Obstetric emergencies",
+      "drug_class": "Ergot uterotonic",
+      "uses": "Postpartum haemorrhage",
+      "common_adverse_effects": "Nausea, vomiting, cramps",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Severe hypertension, vasospasm; avoid in hypertension/pre-eclampsia per protocol",
+      "routes": "IM; oral; IV only under specific protocol",
+      "clinical_notes": "Obstetric medicines require indication-specific protocols and maternal monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "midazolam",
+      "drug_name": "Midazolam",
+      "category": "Neurological emergencies",
+      "drug_class": "Benzodiazepine",
+      "uses": "Acute seizures; procedural sedation",
+      "common_adverse_effects": "Drowsiness, amnesia",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Respiratory depression, hypotension",
+      "routes": "Buccal; intranasal; IM; IV (product/protocol-specific)",
+      "clinical_notes": "Sedating antiseizure medicines require airway and respiratory monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "misoprostol",
+      "drug_name": "Misoprostol",
+      "category": "Obstetric emergencies",
+      "drug_class": "Prostaglandin analogue",
+      "uses": "Selected postpartum haemorrhage and obstetric indications",
+      "common_adverse_effects": "Fever, chills, diarrhoea, cramps",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Uterine hyperstimulation in relevant settings",
+      "routes": "Oral; buccal; sublingual; vaginal; rectal (indication-specific)",
+      "clinical_notes": "Obstetric medicines require indication-specific protocols and maternal monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "morphine",
+      "drug_name": "Morphine",
+      "category": "Trauma & bleeding",
+      "drug_class": "Opioid analgesic",
+      "uses": "Severe pain",
+      "common_adverse_effects": "Nausea, vomiting, constipation, itching",
+      "allergic_reactions": "Rare hypersensitivity; hives or angioedema",
+      "serious_risks": "Respiratory depression, hypotension, sedation",
+      "routes": "IV; IM; SC; oral",
+      "clinical_notes": "Requires monitoring and authorised clinical administration.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "naloxone",
+      "drug_name": "Naloxone",
+      "category": "Poisoning & overdose",
+      "drug_class": "Opioid antagonist",
+      "uses": "Reversal of suspected opioid-induced respiratory depression/overdose",
+      "common_adverse_effects": "Nausea, sweating, agitation",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Acute opioid withdrawal; recurrence of toxicity after naloxone wears off",
+      "routes": "IM; intranasal; IV",
+      "clinical_notes": "Use only for appropriate toxin/exposure and under poison-management protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "nitroglycerin",
+      "drug_name": "Nitroglycerin (glyceryl trinitrate)",
+      "category": "Cardiac emergencies",
+      "drug_class": "Nitrate vasodilator",
+      "uses": "Angina; selected acute pulmonary oedema/cardiac settings",
+      "common_adverse_effects": "Headache, flushing",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Marked hypotension; dangerous interaction with PDE-5 inhibitors",
+      "routes": "Sublingual; spray; IV; topical (product-specific)",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "noradrenaline",
+      "drug_name": "Noradrenaline (norepinephrine)",
+      "category": "Cardiac emergencies",
+      "drug_class": "Vasopressor",
+      "uses": "Severe hypotension and shock",
+      "common_adverse_effects": "Anxiety, headache",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Extravasation tissue injury, arrhythmias, excessive vasoconstriction",
+      "routes": "IV infusion",
+      "clinical_notes": "Indication and use depend on clinical assessment and local protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "oxytocin",
+      "drug_name": "Oxytocin",
+      "category": "Obstetric emergencies",
+      "drug_class": "Uterotonic hormone",
+      "uses": "Prevention/treatment of postpartum haemorrhage; labour indications",
+      "common_adverse_effects": "Nausea, vomiting, cramps",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Hypotension, water intoxication, uterine hyperstimulation",
+      "routes": "IV; IM",
+      "clinical_notes": "Obstetric medicines require indication-specific protocols and maternal monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "paracetamol",
+      "drug_name": "Paracetamol (acetaminophen)",
+      "category": "Trauma & bleeding",
+      "drug_class": "Analgesic / antipyretic",
+      "uses": "Pain and fever; Fever, mild-to-moderate pain",
+      "common_adverse_effects": "Usually well tolerated; nausea; Rare at therapeutic doses; hepatotoxicity in overdose",
+      "allergic_reactions": "Rare rash or hypersensitivity",
+      "serious_risks": "Overdose can cause severe liver injury",
+      "routes": "Oral; IV; rectal",
+      "clinical_notes": "Check combination products to avoid duplicate dosing.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "pheniramine",
+      "drug_name": "Pheniramine",
+      "category": "Allergy & anaphylaxis",
+      "drug_class": "First-generation H1 antihistamine",
+      "uses": "Allergic symptoms",
+      "common_adverse_effects": "Drowsiness, dizziness",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Sedation, hypotension (especially parenteral)",
+      "routes": "Oral; IM; IV (product-specific)",
+      "clinical_notes": "For anaphylaxis, adrenaline is first-line; antihistamines/steroids do not replace it.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "phenobarbital",
+      "drug_name": "Phenobarbital",
+      "category": "Neurological emergencies",
+      "drug_class": "Barbiturate antiseizure medicine",
+      "uses": "Seizure management",
+      "common_adverse_effects": "Sedation, dizziness",
+      "allergic_reactions": "Rash; rare severe hypersensitivity",
+      "serious_risks": "Respiratory depression, hypotension, dependence",
+      "routes": "Oral; IM; IV",
+      "clinical_notes": "Sedating antiseizure medicines require airway and respiratory monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "phenytoin",
+      "drug_name": "Phenytoin",
+      "category": "Neurological emergencies",
+      "drug_class": "Antiseizure medicine",
+      "uses": "Selected seizure disorders and status epilepticus protocols",
+      "common_adverse_effects": "Dizziness, nystagmus, gum overgrowth (long-term)",
+      "allergic_reactions": "Rash; severe hypersensitivity including SJS/TEN and DRESS",
+      "serious_risks": "Arrhythmias/hypotension with IV administration; serious skin reactions",
+      "routes": "Oral; IV",
+      "clinical_notes": "Sedating antiseizure medicines require airway and respiratory monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "pralidoxime",
+      "drug_name": "Pralidoxime",
+      "category": "Poisoning & overdose",
+      "drug_class": "Cholinesterase reactivator",
+      "uses": "Organophosphate poisoning, with atropine and supportive care",
+      "common_adverse_effects": "Dizziness, blurred vision, nausea",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Hypertension, neuromuscular effects; timing and agent matter",
+      "routes": "IV; IM (product-specific)",
+      "clinical_notes": "Use only for appropriate toxin/exposure and under poison-management protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "prednisolone",
+      "drug_name": "Prednisolone",
+      "category": "Allergy & anaphylaxis",
+      "drug_class": "Corticosteroid",
+      "uses": "Inflammatory and allergic conditions",
+      "common_adverse_effects": "Increased appetite, insomnia, raised glucose",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Infection risk, adrenal suppression with prolonged use; not a substitute for adrenaline in anaphylaxis",
+      "routes": "Oral",
+      "clinical_notes": "For anaphylaxis, adrenaline is first-line; antihistamines/steroids do not replace it.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "propranolol",
+      "drug_name": "Propranolol",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "Beta blocker",
+      "uses": "Tremor, migraine prophylaxis, anxiety, portal hypertension",
+      "common_adverse_effects": "Fatigue, bronchospasm risk, bradycardia",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Bronchospasm, bradycardia, hypotension",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "High",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "salbutamol",
+      "drug_name": "Salbutamol (albuterol)",
+      "category": "Respiratory emergencies",
+      "drug_class": "Short-acting beta-2 agonist",
+      "uses": "Asthma and bronchospasm; Acute bronchospasm, asthma, COPD",
+      "common_adverse_effects": "Tremor, palpitations, headache; Tremor, tachycardia, nervousness, hypokalemia",
+      "allergic_reactions": "Rare hypersensitivity; paradoxical bronchospasm",
+      "serious_risks": "Tachyarrhythmia, hypokalaemia at high/repeated doses",
+      "routes": "Inhaled/nebulised; oral forms exist",
+      "clinical_notes": "Oxygen should be titrated to an appropriate target; follow local oxygen protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "silver sulfadiazine",
+      "drug_name": "Silver sulfadiazine",
+      "category": "Trauma & bleeding",
+      "drug_class": "Topical antimicrobial",
+      "uses": "Selected burn wound management",
+      "common_adverse_effects": "Local irritation, rash",
+      "allergic_reactions": "Sulfonamide-related hypersensitivity",
+      "serious_risks": "Potential systemic absorption; caution in relevant patients and specific age/pregnancy groups",
+      "routes": "Topical cream",
+      "clinical_notes": "Not a universal first-aid burn treatment; follow burn-service guidance.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "sodium bicarbonate",
+      "drug_name": "Sodium bicarbonate",
+      "category": "Poisoning & overdose",
+      "drug_class": "Alkalinising agent",
+      "uses": "Selected poisonings, severe acidosis and hyperkalaemia settings",
+      "common_adverse_effects": "Bloating, nausea",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Alkalosis, sodium/fluid overload, electrolyte shifts",
+      "routes": "IV; oral",
+      "clinical_notes": "Use only for appropriate toxin/exposure and under poison-management protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "sodium valproate",
+      "drug_name": "Sodium valproate (valproic acid)",
+      "category": "Neurological emergencies",
+      "drug_class": "Antiseizure medicine / mood stabiliser",
+      "uses": "Epilepsy and selected other indications",
+      "common_adverse_effects": "Nausea, tremor, weight gain",
+      "allergic_reactions": "Rash; rare hypersensitivity",
+      "serious_risks": "Liver injury, pancreatitis, thrombocytopenia; major fetal risk",
+      "routes": "Oral; IV",
+      "clinical_notes": "Sedating antiseizure medicines require airway and respiratory monitoring.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "tetanus immunoglobulin",
+      "drug_name": "Tetanus immunoglobulin",
+      "category": "Trauma & bleeding",
+      "drug_class": "Passive immunisation product",
+      "uses": "Tetanus prophylaxis in selected high-risk wounds",
+      "common_adverse_effects": "Injection-site discomfort",
+      "allergic_reactions": "Hypersensitivity; rare anaphylaxis",
+      "serious_risks": "Rare severe systemic reactions",
+      "routes": "IM",
+      "clinical_notes": "Human product; assess history and follow local wound-management guidance.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "tetanus-containing vaccine",
+      "drug_name": "Tetanus-containing vaccine",
+      "category": "Trauma & bleeding",
+      "drug_class": "Vaccine / toxoid",
+      "uses": "Tetanus prevention according to wound and immunisation history",
+      "common_adverse_effects": "Injection-site pain, fever",
+      "allergic_reactions": "Rare anaphylaxis",
+      "serious_risks": "Severe allergic reaction to a previous dose/component requires assessment",
+      "routes": "IM",
+      "clinical_notes": "Product and schedule depend on immunisation history and national guidance.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "tranexamic acid",
+      "drug_name": "Tranexamic acid",
+      "category": "Trauma & bleeding",
+      "drug_class": "Antifibrinolytic",
+      "uses": "Selected major traumatic bleeding; selected postpartum haemorrhage",
+      "common_adverse_effects": "Nausea, vomiting, diarrhoea",
+      "allergic_reactions": "Rare hypersensitivity; anaphylaxis reported",
+      "serious_risks": "Seizures (especially with high exposure), thromboembolic concerns in susceptible patients",
+      "routes": "IV; oral",
+      "clinical_notes": "Use only under an applicable trauma/obstetric protocol.",
+      "emergency_relevance": "High",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "aceclofenac",
+      "drug_name": "Aceclofenac",
+      "category": "Other common medicines",
+      "drug_class": "NSAID",
+      "uses": "Musculoskeletal and joint pain; Osteoarthritis, rheumatoid arthritis, ankylosing spondylitis",
+      "common_adverse_effects": "Dyspepsia, nausea; Nausea, abdominal pain, diarrhea, dizziness",
+      "allergic_reactions": "Rash, bronchospasm in NSAID-sensitive patients",
+      "serious_risks": "GI bleeding, kidney/cardiovascular risks",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "acyclovir",
+      "drug_name": "Acyclovir",
+      "category": "Other common medicines",
+      "drug_class": "Antiviral",
+      "uses": "Herpes simplex and varicella-zoster infections; HSV and VZV infections",
+      "common_adverse_effects": "Nausea, headache; Malaise, headache, nausea, nephrotoxicity (IV/dehydration)",
+      "allergic_reactions": "Rash, rare hypersensitivity",
+      "serious_risks": "Kidney injury and neurotoxicity, especially with IV/dehydration/renal impairment",
+      "routes": "Oral; IV; topical",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "albendazole",
+      "drug_name": "Albendazole",
+      "category": "Other common medicines",
+      "drug_class": "Anthelmintic",
+      "uses": "Selected worm infections",
+      "common_adverse_effects": "Abdominal pain, nausea",
+      "allergic_reactions": "Rash, rare hypersensitivity",
+      "serious_risks": "Liver enzyme elevation and bone-marrow suppression with prolonged courses",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "allopurinol",
+      "drug_name": "Allopurinol",
+      "category": "Other common medicines",
+      "drug_class": "Xanthine oxidase inhibitor",
+      "uses": "Gout prevention and hyperuricaemia; Gout prophylaxis, hyperuricemia",
+      "common_adverse_effects": "GI upset, rash; Rash, GI upset, rare severe hypersensitivity (SCAR)",
+      "allergic_reactions": "DRESS, SJS/TEN and allopurinol hypersensitivity syndrome",
+      "serious_risks": "Potentially fatal severe cutaneous reactions; genetic risk factors in some populations",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "alprazolam",
+      "drug_name": "Alprazolam",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "Benzodiazepine",
+      "uses": "Short-term anxiety, panic disorder",
+      "common_adverse_effects": "Sedation, dependence/withdrawal, ataxia",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Sedation, dependence/withdrawal, ataxia",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ambroxol",
+      "drug_name": "Ambroxol",
+      "category": "7. Respiratory, Cough & Allergy",
+      "drug_class": "7. Respiratory, Cough & Allergy",
+      "uses": "Mucolytic for productive cough",
+      "common_adverse_effects": "Mild GI upset, nausea, altered taste",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Mild GI upset, nausea, altered taste",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "amitriptyline",
+      "drug_name": "Amitriptyline",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "Tricyclic antidepressant (TCA)",
+      "uses": "Neuropathic pain, migraine prophylaxis, depression",
+      "common_adverse_effects": "Sedation, anticholinergic effects, orthostatic hypotension",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Sedation, anticholinergic effects, orthostatic hypotension",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "amlodipine",
+      "drug_name": "Amlodipine",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Calcium-channel blocker",
+      "uses": "Hypertension and angina; Hypertension, angina",
+      "common_adverse_effects": "Ankle swelling, flushing, headache; Peripheral ankle edema, flushing, palpitations",
+      "allergic_reactions": "Rare rash/hypersensitivity",
+      "serious_risks": "Symptomatic hypotension is possible",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "amoxicillin",
+      "drug_name": "Amoxicillin",
+      "category": "Antibiotics",
+      "drug_class": "Penicillin antibiotic",
+      "uses": "Susceptible bacterial infections including selected respiratory, ear and urinary infections; Respiratory, ENT, skin, and UTI infections",
+      "common_adverse_effects": "Nausea, diarrhoea, rash; Diarrhea, nausea, rash",
+      "allergic_reactions": "Hives, angioedema, anaphylaxis; delayed rash",
+      "serious_risks": "Severe cutaneous reactions are rare; antibiotic-associated colitis",
+      "routes": "Oral",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "amoxicillin + clavulanate",
+      "drug_name": "Amoxicillin + clavulanate",
+      "category": "Antibiotics",
+      "drug_class": "Penicillin + beta-lactamase inhibitor",
+      "uses": "Susceptible bacterial infections; Beta-lactamase-producing bacterial infections, sinusitis, pneumonia",
+      "common_adverse_effects": "Diarrhoea, nausea; Diarrhea, loose stools, nausea, vaginal candidiasis",
+      "allergic_reactions": "Penicillin hypersensitivity, urticaria, anaphylaxis",
+      "serious_risks": "Liver injury/cholestatic hepatitis; severe skin reactions rare",
+      "routes": "Oral; IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "apixaban",
+      "drug_name": "Apixaban",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Direct factor Xa inhibitor",
+      "uses": "Prevention/treatment of thromboembolism; Stroke prevention in AFib, DVT/PE treatment & prophylaxis",
+      "common_adverse_effects": "Bruising, bleeding; Bleeding, anemia, bruising",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Major bleeding; reversal/management depends on setting",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "atenolol",
+      "drug_name": "Atenolol",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "Beta blocker",
+      "uses": "Hypertension, angina",
+      "common_adverse_effects": "Fatigue, cold extremities, bradycardia",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Fatigue, cold extremities, bradycardia",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "azithromycin",
+      "drug_name": "Azithromycin",
+      "category": "Antibiotics",
+      "drug_class": "Macrolide antibiotic",
+      "uses": "Selected respiratory, skin and other bacterial infections; Atypical respiratory infections, pharyngitis, STIs",
+      "common_adverse_effects": "Diarrhoea, nausea, abdominal pain; Abdominal cramps, diarrhea, QT prolongation (rare)",
+      "allergic_reactions": "Rash, angioedema, rare anaphylaxis",
+      "serious_risks": "QT prolongation; liver injury",
+      "routes": "Oral; IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "betamethasone",
+      "drug_name": "Betamethasone",
+      "category": "9. Steroids, Dermatology & Others",
+      "drug_class": "Corticosteroid",
+      "uses": "Eczema, psoriasis, inflammatory dermatoses",
+      "common_adverse_effects": "Skin atrophy, striae, HPA-axis suppression (prolonged use)",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Skin atrophy, striae, HPA-axis suppression (prolonged use)",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "bisacodyl",
+      "drug_name": "Bisacodyl",
+      "category": "Gastrointestinal",
+      "drug_class": "Stimulant laxative",
+      "uses": "Constipation and bowel preparation; Acute constipation, bowel prep",
+      "common_adverse_effects": "Abdominal cramps, diarrhoea; Abdominal cramps, diarrhea, electrolyte loss",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Dehydration/electrolyte imbalance with overuse",
+      "routes": "Oral; rectal",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "bisoprolol",
+      "drug_name": "Bisoprolol",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Beta blocker",
+      "uses": "Hypertension and heart failure",
+      "common_adverse_effects": "Fatigue, dizziness, slow pulse",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Bradycardia, hypotension; caution in bronchospasm",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "carbimazole",
+      "drug_name": "Carbimazole",
+      "category": "Other common medicines",
+      "drug_class": "Antithyroid medicine",
+      "uses": "Hyperthyroidism",
+      "common_adverse_effects": "Rash, nausea, joint pain",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Agranulocytosis, liver injury; urgent assessment for fever/sore throat",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "carvedilol",
+      "drug_name": "Carvedilol",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "Beta blocker",
+      "uses": "Heart failure, hypertension, post-MI LV dysfunction",
+      "common_adverse_effects": "Orthostatic hypotension, fatigue, weight gain",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Orthostatic hypotension, fatigue, weight gain",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "cefixime",
+      "drug_name": "Cefixime",
+      "category": "Antibiotics",
+      "drug_class": "Third-generation cephalosporin",
+      "uses": "Selected susceptible bacterial infections; Typhoid, UTIs, otitis media, bronchitis",
+      "common_adverse_effects": "Diarrhoea, nausea; Diarrhea, abdominal pain, nausea",
+      "allergic_reactions": "Rash; rare severe beta-lactam hypersensitivity",
+      "serious_risks": "Antibiotic-associated colitis; assess severe immediate beta-lactam allergy",
+      "routes": "Oral",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ceftriaxone",
+      "drug_name": "Ceftriaxone",
+      "category": "Antibiotics",
+      "drug_class": "Third-generation cephalosporin",
+      "uses": "Serious susceptible bacterial infections",
+      "common_adverse_effects": "Diarrhoea, injection-site discomfort",
+      "allergic_reactions": "Rash, urticaria, anaphylaxis",
+      "serious_risks": "Biliary precipitation; severe beta-lactam allergy",
+      "routes": "IM; IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "cefuroxime",
+      "drug_name": "Cefuroxime",
+      "category": "Antibiotics",
+      "drug_class": "Second-generation cephalosporin",
+      "uses": "Susceptible respiratory, urinary and other bacterial infections",
+      "common_adverse_effects": "Diarrhoea, nausea",
+      "allergic_reactions": "Rash, rare anaphylaxis",
+      "serious_risks": "Severe beta-lactam hypersensitivity; antibiotic-associated colitis",
+      "routes": "Oral; IV; IM",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "celecoxib",
+      "drug_name": "Celecoxib",
+      "category": "1. Pain Relief, Fever & Anti-inflammatory (NSAIDs / Analgesics)",
+      "drug_class": "NSAID",
+      "uses": "Osteoarthritis, rheumatoid arthritis, acute pain",
+      "common_adverse_effects": "Dyspepsia, peripheral edema, hypertension risk",
+      "allergic_reactions": "Urticaria, angioedema, bronchospasm in NSAID-sensitive patients",
+      "serious_risks": "GI bleeding, kidney injury, cardiovascular risk",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "cephalexin",
+      "drug_name": "Cephalexin",
+      "category": "2. Antibiotics & Antimicrobials",
+      "drug_class": "Cephalosporin antibiotic",
+      "uses": "Skin/soft-tissue infections, pharyngitis, UTIs",
+      "common_adverse_effects": "Diarrhea, nausea, headache",
+      "allergic_reactions": "Rash, hives, angioedema, anaphylaxis (beta-lactam hypersensitivity)",
+      "serious_risks": "Severe immediate beta-lactam allergy; antibiotic-associated colitis",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "cholecalciferol",
+      "drug_name": "Cholecalciferol (Vitamin D3)",
+      "category": "9. Steroids, Dermatology & Others",
+      "drug_class": "9. Steroids, Dermatology & Others",
+      "uses": "Vitamin D deficiency/insufficiency, bone health",
+      "common_adverse_effects": "Rare at standard doses; hypercalcemia/nephrocalcinosis in toxicity",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Rare at standard doses; hypercalcemia/nephrocalcinosis in toxicity",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ciprofloxacin",
+      "drug_name": "Ciprofloxacin",
+      "category": "Antibiotics",
+      "drug_class": "Fluoroquinolone antibiotic",
+      "uses": "Selected susceptible bacterial infections; UTIs, GI/enteric infections, complicated infections",
+      "common_adverse_effects": "Nausea, diarrhoea; Nausea, diarrhea, tendinopathy risk, dizziness",
+      "allergic_reactions": "Rash, rare anaphylaxis",
+      "serious_risks": "Tendon injury, neuropathy, CNS effects, QT prolongation; important restrictions",
+      "routes": "Oral; IV; topical",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "clindamycin",
+      "drug_name": "Clindamycin",
+      "category": "2. Antibiotics & Antimicrobials",
+      "drug_class": "Macrolide / lincosamide antibiotic",
+      "uses": "Anaerobic, staphylococcal, and streptococcal skin/dental infections",
+      "common_adverse_effects": "Diarrhea, C. difficile colitis risk, rash",
+      "allergic_reactions": "Rash, hypersensitivity reactions; severe cutaneous reactions possible",
+      "serious_risks": "Diarrhea, C. difficile colitis risk, rash",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "clonazepam",
+      "drug_name": "Clonazepam",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "Benzodiazepine",
+      "uses": "Seizure disorders, panic disorder",
+      "common_adverse_effects": "Drowsiness, dizziness, coordination impairment",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Drowsiness, dizziness, coordination impairment",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "clotrimazole",
+      "drug_name": "Clotrimazole",
+      "category": "Other common medicines",
+      "drug_class": "Azole antifungal",
+      "uses": "Local fungal infections; Dermatophytosis, oral/vaginal candidiasis",
+      "common_adverse_effects": "Local burning, irritation; Local burning, irritation, erythema",
+      "allergic_reactions": "Contact dermatitis, rare hypersensitivity",
+      "serious_risks": "Severe systemic reactions uncommon with topical use",
+      "routes": "Topical; vaginal; oral troche",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "colchicine",
+      "drug_name": "Colchicine",
+      "category": "Other common medicines",
+      "drug_class": "Anti-inflammatory antigout medicine",
+      "uses": "Acute gout and gout prevention",
+      "common_adverse_effects": "Diarrhoea, nausea, abdominal pain",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Narrow therapeutic index; potentially fatal toxicity and drug interactions",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "cyanocobalamin",
+      "drug_name": "Cyanocobalamin (vitamin B12)",
+      "category": "Other common medicines",
+      "drug_class": "Vitamin",
+      "uses": "Vitamin B12 deficiency",
+      "common_adverse_effects": "Injection-site pain; diarrhoea occasionally",
+      "allergic_reactions": "Rare hypersensitivity, including cobalt-related reactions",
+      "serious_risks": "Potassium may fall during brisk correction of severe anaemia (monitor clinically)",
+      "routes": "Oral; IM; nasal (product-specific)",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "dapagliflozin",
+      "drug_name": "Dapagliflozin",
+      "category": "Diabetes & metabolic",
+      "drug_class": "SGLT2 inhibitor",
+      "uses": "Type 2 diabetes; selected heart failure/kidney indications; Type 2 diabetes, heart failure, CKD",
+      "common_adverse_effects": "Genital fungal infections, increased urination; Genital yeast infections, polyuria, hypotension",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Ketoacidosis, dehydration, serious genital infection (rare)",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "dextromethorphan",
+      "drug_name": "Dextromethorphan",
+      "category": "7. Respiratory, Cough & Allergy",
+      "drug_class": "7. Respiratory, Cough & Allergy",
+      "uses": "Non-productive (dry) cough suppression",
+      "common_adverse_effects": "Dizziness, drowsiness, serotonin toxicity (with SSRIs/MAOIs)",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "CNS/respiratory depression or serotonin toxicity risk",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "domperidone",
+      "drug_name": "Domperidone",
+      "category": "Gastrointestinal",
+      "drug_class": "Peripheral dopamine antagonist",
+      "uses": "Selected nausea/vomiting indications; Nausea/vomiting, gastroparesis",
+      "common_adverse_effects": "Dry mouth, abdominal cramps; Dry mouth, hyperprolactinemia, QT prolongation (rare)",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "QT prolongation and serious ventricular arrhythmias",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "doxycycline",
+      "drug_name": "Doxycycline",
+      "category": "Antibiotics",
+      "drug_class": "Tetracycline antibiotic",
+      "uses": "Selected bacterial infections, acne and tick-borne infections; Acne, atypical pneumonia, tick-borne/zoonotic infections",
+      "common_adverse_effects": "Nausea, oesophageal irritation; Photosensitivity, esophagitis/pill irritation, nausea",
+      "allergic_reactions": "Rash; photosensitivity is not usually allergy",
+      "serious_risks": "Photosensitivity, oesophagitis; pregnancy/age considerations",
+      "routes": "Oral; IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "duloxetine",
+      "drug_name": "Duloxetine",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "SNRI",
+      "uses": "Depression, GAD, diabetic neuropathy, fibromyalgia",
+      "common_adverse_effects": "Nausea, dry mouth, constipation, hypertension",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Nausea, dry mouth, constipation, hypertension",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "empagliflozin",
+      "drug_name": "Empagliflozin",
+      "category": "Diabetes & metabolic",
+      "drug_class": "SGLT2 inhibitor",
+      "uses": "Type 2 diabetes; selected heart failure/kidney indications; Type 2 diabetes, heart failure, CKD",
+      "common_adverse_effects": "Genital fungal infections, increased urination; Genital mycotic infections, volume depletion, UTI",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Euglycaemic ketoacidosis, dehydration, Fournier gangrene (rare)",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "enalapril",
+      "drug_name": "Enalapril",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "ACE inhibitor",
+      "uses": "Hypertension and heart failure",
+      "common_adverse_effects": "Dry cough, dizziness",
+      "allergic_reactions": "Angioedema; rare hypersensitivity",
+      "serious_risks": "Hyperkalaemia, kidney injury, fetal toxicity",
+      "routes": "Oral; IV formulation in some settings",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "escitalopram",
+      "drug_name": "Escitalopram",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "SSRI",
+      "uses": "Major depressive disorder, GAD",
+      "common_adverse_effects": "Nausea, somnolence/insomnia, sweating",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Nausea, somnolence/insomnia, sweating",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "esomeprazole",
+      "drug_name": "Esomeprazole",
+      "category": "6. Gastrointestinal (Acidity, Nausea & Bowel)",
+      "drug_class": "6. Gastrointestinal (Acidity, Nausea & Bowel)",
+      "uses": "GERD, NSAID-associated ulcer risk reduction",
+      "common_adverse_effects": "Headache, diarrhea, nausea",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Headache, diarrhea, nausea",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "etoricoxib",
+      "drug_name": "Etoricoxib",
+      "category": "Other common medicines",
+      "drug_class": "Selective COX-2 inhibitor NSAID",
+      "uses": "Arthritis and selected pain conditions",
+      "common_adverse_effects": "Dyspepsia, oedema",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Cardiovascular thrombotic risk, hypertension, kidney effects",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "ezetimibe",
+      "drug_name": "Ezetimibe",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "uses": "Adjunct LDL-C lowering",
+      "common_adverse_effects": "Diarrhea, arthralgia, fatigue",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Diarrhea, arthralgia, fatigue",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "famotidine",
+      "drug_name": "Famotidine",
+      "category": "6. Gastrointestinal (Acidity, Nausea & Bowel)",
+      "drug_class": "6. Gastrointestinal (Acidity, Nausea & Bowel)",
+      "uses": "Acid reflux, peptic ulcer, gastritis",
+      "common_adverse_effects": "Headache, dizziness, constipation",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Headache, dizziness, constipation",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ferrous sulfate",
+      "drug_name": "Ferrous sulfate",
+      "category": "Other common medicines",
+      "drug_class": "Iron supplement",
+      "uses": "Iron deficiency anaemia",
+      "common_adverse_effects": "Constipation, nausea, dark stools",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Overdose can be life-threatening, especially in children",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "fexofenadine",
+      "drug_name": "Fexofenadine",
+      "category": "7. Respiratory, Cough & Allergy",
+      "drug_class": "H1 antihistamine",
+      "uses": "Allergic rhinitis, urticaria",
+      "common_adverse_effects": "Headache, nausea, dyspepsia",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Headache, nausea, dyspepsia",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "fluconazole",
+      "drug_name": "Fluconazole",
+      "category": "Other common medicines",
+      "drug_class": "Azole antifungal",
+      "uses": "Selected fungal infections; Candidiasis, cryptococcal meningitis",
+      "common_adverse_effects": "Nausea, abdominal pain, headache; Headache, nausea, elevated liver enzymes",
+      "allergic_reactions": "Rash; rare anaphylaxis and severe skin reactions",
+      "serious_risks": "Liver injury, QT prolongation, important drug interactions",
+      "routes": "Oral; IV",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "fluoxetine",
+      "drug_name": "Fluoxetine",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "SSRI",
+      "uses": "Depression, OCD, bulimia, panic disorder",
+      "common_adverse_effects": "Insomnia, anxiety, GI upset, sexual dysfunction",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Insomnia, anxiety, GI upset, sexual dysfunction",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "fluticasone",
+      "drug_name": "Fluticasone",
+      "category": "7. Respiratory, Cough & Allergy",
+      "drug_class": "Corticosteroid",
+      "uses": "Asthma, allergic rhinitis",
+      "common_adverse_effects": "Hoarseness, thrush, epistaxis (nasal)",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Hoarseness, thrush, epistaxis (nasal)",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "folic acid",
+      "drug_name": "Folic acid",
+      "category": "Other common medicines",
+      "drug_class": "Vitamin B9",
+      "uses": "Folate deficiency and prevention in pregnancy",
+      "common_adverse_effects": "Usually well tolerated; nausea occasionally",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Can mask B12 deficiency if used alone in some cases",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "gabapentin",
+      "drug_name": "Gabapentin",
+      "category": "Other common medicines",
+      "drug_class": "Antiseizure / neuropathic pain medicine",
+      "uses": "Neuropathic pain and selected seizure disorders; Neuropathic pain, focal seizures",
+      "common_adverse_effects": "Drowsiness, dizziness, peripheral oedema; Dizziness, somnolence, peripheral edema",
+      "allergic_reactions": "Rash; rare severe hypersensitivity",
+      "serious_risks": "Respiratory depression risk with opioids/CNS depressants; withdrawal if abruptly stopped",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "glimepiride",
+      "drug_name": "Glimepiride",
+      "category": "Diabetes & metabolic",
+      "drug_class": "Sulfonylurea",
+      "uses": "Type 2 diabetes",
+      "common_adverse_effects": "Hypoglycaemia, weight gain; Hypoglycemia, weight gain",
+      "allergic_reactions": "Rash; possible sulfonamide-related hypersensitivity",
+      "serious_risks": "Prolonged/severe hypoglycaemia",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "heparin",
+      "drug_name": "Heparin (unfractionated)",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Anticoagulant",
+      "uses": "Prevention/treatment of thrombosis; selected acute care indications",
+      "common_adverse_effects": "Bleeding, injection-site bruising",
+      "allergic_reactions": "Hypersensitivity; rare anaphylaxis",
+      "serious_risks": "Heparin-induced thrombocytopenia (HIT), major bleeding",
+      "routes": "IV; SC",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "hydrochlorothiazide",
+      "drug_name": "Hydrochlorothiazide",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "uses": "Hypertension, mild edema",
+      "common_adverse_effects": "Hypokalemia, hyponatremia, photosensitivity, hyperuricemia",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Hypokalemia, hyponatremia, photosensitivity, hyperuricemia",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "insulin glargine",
+      "drug_name": "Insulin glargine",
+      "category": "Diabetes & metabolic",
+      "drug_class": "Long-acting insulin",
+      "uses": "Basal glucose control in diabetes; Basal glycemic control in Type 1 and Type 2 diabetes",
+      "common_adverse_effects": "Hypoglycaemia, weight gain; Hypoglycemia, injection-site lipodystrophy",
+      "allergic_reactions": "Injection-site reactions; rare systemic allergy",
+      "serious_risks": "Severe hypoglycaemia; do not interchange units/products without checking",
+      "routes": "SC",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ivermectin",
+      "drug_name": "Ivermectin",
+      "category": "Other common medicines",
+      "drug_class": "Antiparasitic",
+      "uses": "Selected parasitic infections",
+      "common_adverse_effects": "Dizziness, nausea, diarrhoea",
+      "allergic_reactions": "Rash, rare hypersensitivity",
+      "serious_risks": "Neurological adverse effects; reaction to dying parasites in some infections",
+      "routes": "Oral; topical (indication-specific)",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "lactulose",
+      "drug_name": "Lactulose",
+      "category": "Gastrointestinal",
+      "drug_class": "Osmotic laxative",
+      "uses": "Constipation; hepatic encephalopathy; Constipation, hepatic encephalopathy",
+      "common_adverse_effects": "Bloating, gas, diarrhoea; Bloating, flatulence, abdominal cramping",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Dehydration/electrolyte disturbance with excessive use",
+      "routes": "Oral; rectal",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "levofloxacin",
+      "drug_name": "Levofloxacin",
+      "category": "Antibiotics",
+      "drug_class": "Fluoroquinolone antibiotic",
+      "uses": "Selected respiratory and urinary bacterial infections; Community-acquired pneumonia, sinusitis, UTIs",
+      "common_adverse_effects": "Nausea, diarrhoea, headache; Insomnia, nausea, tendon/neuropathy risks",
+      "allergic_reactions": "Rash, rare anaphylaxis",
+      "serious_risks": "Tendon injury, neuropathy, CNS effects, QT prolongation; important restrictions",
+      "routes": "Oral; IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "levothyroxine",
+      "drug_name": "Levothyroxine",
+      "category": "Other common medicines",
+      "drug_class": "Thyroid hormone",
+      "uses": "Hypothyroidism",
+      "common_adverse_effects": "Palpitations, tremor if excessive dose; Palpitations, insomnia, tremor (if over-replaced)",
+      "allergic_reactions": "Rare reactions to excipients",
+      "serious_risks": "Over-replacement can cause arrhythmia and bone loss",
+      "routes": "Oral; IV",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "linezolid",
+      "drug_name": "Linezolid",
+      "category": "Antibiotics",
+      "drug_class": "Oxazolidinone antibiotic",
+      "uses": "Selected resistant Gram-positive infections",
+      "common_adverse_effects": "Nausea, diarrhoea, headache",
+      "allergic_reactions": "Rash, rare hypersensitivity",
+      "serious_risks": "Thrombocytopenia, neuropathy with prolonged use, serotonin syndrome interactions",
+      "routes": "Oral; IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "lisinopril",
+      "drug_name": "Lisinopril",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "ACE inhibitor",
+      "uses": "Hypertension, heart failure, post-MI",
+      "common_adverse_effects": "Dry cough, hypotension, hyperkalemia",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Dry cough, hypotension, hyperkalemia",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "loperamide",
+      "drug_name": "Loperamide",
+      "category": "Gastrointestinal",
+      "drug_class": "Peripheral opioid antidiarrhoeal",
+      "uses": "Symptomatic diarrhoea in appropriate cases; Acute/chronic non-invasive diarrhea",
+      "common_adverse_effects": "Constipation, abdominal cramps; Constipation, abdominal cramps, dizziness",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Serious arrhythmias/cardiac toxicity in overdose; avoid in certain infectious diarrhoeas",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "loratadine",
+      "drug_name": "Loratadine",
+      "category": "7. Respiratory, Cough & Allergy",
+      "drug_class": "H1 antihistamine",
+      "uses": "Seasonal allergies, urticaria",
+      "common_adverse_effects": "Headache, mild fatigue, dry mouth",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Headache, mild fatigue, dry mouth",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "losartan",
+      "drug_name": "Losartan",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "ARB",
+      "uses": "Hypertension and selected kidney/heart indications; Hypertension, diabetic nephropathy",
+      "common_adverse_effects": "Dizziness; Dizziness, hyperkalemia, fatigue",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Hyperkalaemia, kidney function changes; fetal toxicity",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "meropenem",
+      "drug_name": "Meropenem",
+      "category": "Antibiotics",
+      "drug_class": "Carbapenem antibiotic",
+      "uses": "Severe susceptible bacterial infections",
+      "common_adverse_effects": "Diarrhoea, nausea, rash",
+      "allergic_reactions": "Hypersensitivity; cross-reactivity possible in selected beta-lactam allergy",
+      "serious_risks": "Seizures (risk increased in predisposed patients); antibiotic-associated colitis",
+      "routes": "IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "metformin",
+      "drug_name": "Metformin",
+      "category": "Diabetes & metabolic",
+      "drug_class": "Biguanide antidiabetic",
+      "uses": "Type 2 diabetes; Type 2 diabetes (first-line), PCOS",
+      "common_adverse_effects": "Diarrhoea, nausea, abdominal discomfort; GI upset, diarrhea, B12 deficiency (long-term)",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Rare lactic acidosis, especially with severe renal impairment/hypoxia",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "metoclopramide",
+      "drug_name": "Metoclopramide",
+      "category": "Gastrointestinal",
+      "drug_class": "Dopamine antagonist / prokinetic",
+      "uses": "Nausea and vomiting; gastroparesis",
+      "common_adverse_effects": "Drowsiness, diarrhoea, restlessness",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Extrapyramidal reactions, tardive dyskinesia with prolonged use",
+      "routes": "Oral; IM; IV",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "metoprolol",
+      "drug_name": "Metoprolol",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Beta blocker",
+      "uses": "Hypertension, angina, selected arrhythmias and heart failure; Hypertension, angina, heart failure, arrhythmias",
+      "common_adverse_effects": "Fatigue, dizziness, slow pulse; Bradycardia, fatigue, dizziness",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Bradycardia, hypotension, bronchospasm in susceptible patients",
+      "routes": "Oral; IV",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "metronidazole",
+      "drug_name": "Metronidazole",
+      "category": "Antibiotics",
+      "drug_class": "Nitroimidazole antimicrobial",
+      "uses": "Anaerobic bacterial and protozoal infections; Anaerobic bacteria, C. difficile, protozoa (Giardia, Entamoeba)",
+      "common_adverse_effects": "Metallic taste, nausea; Metallic taste, nausea, disulfiram-like reaction with alcohol",
+      "allergic_reactions": "Rash, rare hypersensitivity",
+      "serious_risks": "Neuropathy with prolonged exposure; interaction considerations",
+      "routes": "Oral; IV; topical",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "miconazole",
+      "drug_name": "Miconazole",
+      "category": "3. Antifungals & Antivirals",
+      "drug_class": "Antifungal / Antiviral",
+      "uses": "Cutaneous/mucosal fungal infections",
+      "common_adverse_effects": "Local irritation, pruritus, burning",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Local irritation, pruritus, burning",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "montelukast",
+      "drug_name": "Montelukast",
+      "category": "Other common medicines",
+      "drug_class": "Leukotriene receptor antagonist",
+      "uses": "Asthma prevention and allergic rhinitis; Asthma prophylaxis, allergic rhinitis",
+      "common_adverse_effects": "Headache, abdominal pain; Headache, GI upset, neuropsychiatric changes (rare)",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Neuropsychiatric events including mood/behaviour changes",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "naproxen",
+      "drug_name": "Naproxen",
+      "category": "Other common medicines",
+      "drug_class": "NSAID",
+      "uses": "Pain, inflammation and arthritis; Arthritis, dysmenorrhea, acute pain",
+      "common_adverse_effects": "Dyspepsia, nausea; Heartburn, abdominal pain, headache, bruising",
+      "allergic_reactions": "Urticaria, angioedema, bronchospasm",
+      "serious_risks": "GI bleeding, kidney injury, cardiovascular risk",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "nimesulide",
+      "drug_name": "Nimesulide",
+      "category": "1. Pain Relief, Fever & Anti-inflammatory (NSAIDs / Analgesics)",
+      "drug_class": "NSAID",
+      "uses": "Acute pain, dysmenorrhea (restricted in many regions)",
+      "common_adverse_effects": "GI upset, hepatotoxicity, rash",
+      "allergic_reactions": "Urticaria, angioedema, bronchospasm in NSAID-sensitive patients",
+      "serious_risks": "GI bleeding, kidney injury, cardiovascular risk",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "nitrofurantoin",
+      "drug_name": "Nitrofurantoin",
+      "category": "2. Antibiotics & Antimicrobials",
+      "drug_class": "Antimicrobial",
+      "uses": "Uncomplicated lower UTIs",
+      "common_adverse_effects": "Nausea, headache, brownish urine",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Nausea, headache, brownish urine",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "olmesartan",
+      "drug_name": "Olmesartan",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "ARB",
+      "uses": "Hypertension",
+      "common_adverse_effects": "Dizziness, sprue-like enteropathy (rare)",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Dizziness, sprue-like enteropathy (rare)",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "omeprazole",
+      "drug_name": "Omeprazole",
+      "category": "Gastrointestinal",
+      "drug_class": "Proton-pump inhibitor",
+      "uses": "Acid reflux and peptic ulcer; GERD, H. pylori eradication, erosive esophagitis",
+      "common_adverse_effects": "Headache, abdominal pain, diarrhoea; Abdominal pain, headache, flatulence",
+      "allergic_reactions": "Rash, rare anaphylaxis",
+      "serious_risks": "Low magnesium/B12 with prolonged use; interaction potential",
+      "routes": "Oral; IV",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ondansetron",
+      "drug_name": "Ondansetron",
+      "category": "Gastrointestinal",
+      "drug_class": "5-HT3 antagonist antiemetic",
+      "uses": "Nausea and vomiting; Chemotherapy-, radiation-, and post-op-induced nausea/vomiting",
+      "common_adverse_effects": "Headache, constipation; Constipation, headache, QT prolongation",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "QT prolongation; serotonin syndrome risk in combinations",
+      "routes": "Oral; ODT; IV",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "pantoprazole",
+      "drug_name": "Pantoprazole",
+      "category": "Gastrointestinal",
+      "drug_class": "Proton-pump inhibitor",
+      "uses": "Acid reflux, peptic ulcer and GI protection in selected patients; GERD, peptic ulcer disease, stress ulcer prophylaxis",
+      "common_adverse_effects": "Headache, diarrhoea, abdominal pain; Headache, diarrhea, hypomagnesemia (long-term)",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Low magnesium, B12 deficiency and fracture risk with prolonged use; C. difficile risk",
+      "routes": "Oral; IV",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "penicillin v",
+      "drug_name": "Penicillin V",
+      "category": "2. Antibiotics & Antimicrobials",
+      "drug_class": "Penicillin antibiotic",
+      "uses": "Streptococcal pharyngitis, mild skin infections",
+      "common_adverse_effects": "GI upset, hypersensitivity reactions",
+      "allergic_reactions": "Rash, hives, angioedema, anaphylaxis (beta-lactam hypersensitivity)",
+      "serious_risks": "Severe immediate beta-lactam allergy; antibiotic-associated colitis",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "phenylephrine",
+      "drug_name": "Phenylephrine",
+      "category": "7. Respiratory, Cough & Allergy",
+      "drug_class": "7. Respiratory, Cough & Allergy",
+      "uses": "Nasal congestion",
+      "common_adverse_effects": "Hypertension, tachycardia, insomnia",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Hypertension, tachycardia, insomnia",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "piperacillin + tazobactam",
+      "drug_name": "Piperacillin + tazobactam",
+      "category": "Antibiotics",
+      "drug_class": "Penicillin + beta-lactamase inhibitor",
+      "uses": "Severe hospital-acquired and other susceptible infections",
+      "common_adverse_effects": "Diarrhoea, rash, nausea",
+      "allergic_reactions": "Penicillin allergy, anaphylaxis",
+      "serious_risks": "Electrolyte effects, kidney injury risk in some combinations; cytopenias",
+      "routes": "IV",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "prednisone",
+      "drug_name": "Prednisone",
+      "category": "9. Steroids, Dermatology & Others",
+      "drug_class": "Corticosteroid",
+      "uses": "Inflammatory, autoimmune, and allergic conditions",
+      "common_adverse_effects": "Hyperglycemia, fluid retention, mood changes, immunosuppression",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Hyperglycemia, fluid retention, mood changes, immunosuppression",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "pregabalin",
+      "drug_name": "Pregabalin",
+      "category": "Other common medicines",
+      "drug_class": "Neuropathic pain / antiseizure medicine",
+      "uses": "Neuropathic pain and selected seizure disorders; Neuropathic pain, fibromyalgia, focal seizures",
+      "common_adverse_effects": "Dizziness, drowsiness, oedema; Dizziness, weight gain, somnolence",
+      "allergic_reactions": "Angioedema; rare hypersensitivity",
+      "serious_risks": "Respiratory depression with CNS depressants; misuse/dependence potential",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "quetiapine",
+      "drug_name": "Quetiapine",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "Atypical antipsychotic",
+      "uses": "Schizophrenia, bipolar disorder, adjunct MDD",
+      "common_adverse_effects": "Sedation, metabolic weight gain/dyslipidemia, orthostasis",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Sedation, metabolic weight gain/dyslipidemia, orthostasis",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "ramipril",
+      "drug_name": "Ramipril",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "ACE inhibitor",
+      "uses": "Hypertension, heart failure and cardiovascular risk reduction",
+      "common_adverse_effects": "Dry cough, dizziness",
+      "allergic_reactions": "Angioedema; rare anaphylaxis",
+      "serious_risks": "Hyperkalaemia, kidney injury, fetal toxicity",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "regular insulin",
+      "drug_name": "Regular insulin",
+      "category": "Diabetes & metabolic",
+      "drug_class": "Short-acting insulin",
+      "uses": "Diabetes and selected hyperglycaemia/hyperkalaemia protocols",
+      "common_adverse_effects": "Hypoglycaemia, weight gain",
+      "allergic_reactions": "Injection-site reactions; rare systemic allergy",
+      "serious_risks": "Severe hypoglycaemia; dosing errors can be life-threatening",
+      "routes": "SC; IV in selected protocols",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "risperidone",
+      "drug_name": "Risperidone",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "Atypical antipsychotic",
+      "uses": "Schizophrenia, bipolar mania, irritability in autism",
+      "common_adverse_effects": "EPS/akathisia, hyperprolactinemia, weight gain",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "EPS/akathisia, hyperprolactinemia, weight gain",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "rivaroxaban",
+      "drug_name": "Rivaroxaban",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Direct factor Xa inhibitor",
+      "uses": "Prevention/treatment of thromboembolism; AFib stroke prevention, DVT/PE",
+      "common_adverse_effects": "Bruising, bleeding; Bleeding, GI upset, epistaxis",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Major bleeding; renal/hepatic considerations",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "rosuvastatin",
+      "drug_name": "Rosuvastatin",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "Statin",
+      "uses": "Dyslipidemia, cardiovascular prevention",
+      "common_adverse_effects": "Headache, myalgia, nausea, proteinuria (high dose)",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Headache, myalgia, nausea, proteinuria (high dose)",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "semaglutide",
+      "drug_name": "Semaglutide",
+      "category": "5. Diabetes & Endocrine",
+      "drug_class": "5. Diabetes & Endocrine",
+      "uses": "Type 2 diabetes, chronic weight management, CV risk reduction",
+      "common_adverse_effects": "Nausea, vomiting, diarrhea, early satiety",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Nausea, vomiting, diarrhea, early satiety",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "sertraline",
+      "drug_name": "Sertraline",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "SSRI",
+      "uses": "Depression, OCD, panic/PTSD/anxiety disorders",
+      "common_adverse_effects": "Nausea, diarrhea, insomnia, sexual dysfunction",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Nausea, diarrhea, insomnia, sexual dysfunction",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "simvastatin",
+      "drug_name": "Simvastatin",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "Statin",
+      "uses": "Hypercholesterolemia, CAD risk reduction",
+      "common_adverse_effects": "Myopathy, GI discomfort, elevated LFTs",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Myopathy, GI discomfort, elevated LFTs",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "sitagliptin",
+      "drug_name": "Sitagliptin",
+      "category": "Diabetes & metabolic",
+      "drug_class": "DPP-4 inhibitor",
+      "uses": "Type 2 diabetes",
+      "common_adverse_effects": "Nasopharyngitis, headache",
+      "allergic_reactions": "Angioedema, anaphylaxis, severe skin reactions (rare)",
+      "serious_risks": "Pancreatitis; severe joint pain; bullous pemphigoid",
+      "routes": "Oral",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "spironolactone",
+      "drug_name": "Spironolactone",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Aldosterone antagonist / diuretic",
+      "uses": "Heart failure, oedema, hypertension and selected endocrine uses; Heart failure, resistant hypertension, ascites/edema",
+      "common_adverse_effects": "Breast tenderness, menstrual changes; Hyperkalemia, gynecomastia, menstrual irregularities",
+      "allergic_reactions": "Rare rash/hypersensitivity",
+      "serious_risks": "Hyperkalaemia, kidney impairment",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "sucralfate",
+      "drug_name": "Sucralfate",
+      "category": "6. Gastrointestinal (Acidity, Nausea & Bowel)",
+      "drug_class": "6. Gastrointestinal (Acidity, Nausea & Bowel)",
+      "uses": "Duodenal/gastric ulcer protection",
+      "common_adverse_effects": "Constipation, bezoar risk (rare)",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Constipation, bezoar risk (rare)",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "sulfamethoxazole + trimethoprim",
+      "drug_name": "Sulfamethoxazole + Trimethoprim",
+      "category": "2. Antibiotics & Antimicrobials",
+      "drug_class": "Sulfonamide antibiotic",
+      "uses": "UTIs, PCP prophylaxis, skin infections",
+      "common_adverse_effects": "Rash, nausea, hyperkalemia, myelosuppression",
+      "allergic_reactions": "Rash, sulfonamide hypersensitivity, SJS/TEN (rare)",
+      "serious_risks": "Hyperkalemia, myelosuppression, severe cutaneous reactions",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "tamsulosin",
+      "drug_name": "Tamsulosin",
+      "category": "9. Steroids, Dermatology & Others",
+      "drug_class": "9. Steroids, Dermatology & Others",
+      "uses": "Benign prostatic hyperplasia (BPH) symptoms",
+      "common_adverse_effects": "Orthostatic hypotension, retrograde ejaculation, dizziness",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Orthostatic hypotension, retrograde ejaculation, dizziness",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "telmisartan",
+      "drug_name": "Telmisartan",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "ARB",
+      "uses": "Hypertension and cardiovascular risk reduction in selected patients; Hypertension, CV risk reduction",
+      "common_adverse_effects": "Dizziness; Dizziness, back pain, sinusitis",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Hyperkalaemia, kidney function changes; fetal toxicity",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "terbinafine",
+      "drug_name": "Terbinafine",
+      "category": "3. Antifungals & Antivirals",
+      "drug_class": "Antifungal / Antiviral",
+      "uses": "Dermatophyte skin and nail infections (onychomycosis)",
+      "common_adverse_effects": "GI upset, taste disturbance, hepatotoxicity (rare)",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Hepatotoxicity / liver injury risk",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "tramadol",
+      "drug_name": "Tramadol",
+      "category": "Other common medicines",
+      "drug_class": "Opioid analgesic",
+      "uses": "Moderate to severe pain; Moderate-to-severe pain",
+      "common_adverse_effects": "Nausea, dizziness, constipation; Nausea, dizziness, sedation, constipation, seizure risk",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Seizures, serotonin syndrome, respiratory depression",
+      "routes": "Oral; IV; IM (product-specific)",
+      "clinical_notes": "",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv",
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "valacyclovir",
+      "drug_name": "Valacyclovir",
+      "category": "3. Antifungals & Antivirals",
+      "drug_class": "Antifungal / Antiviral",
+      "uses": "Herpes zoster, genital herpes, cold sores",
+      "common_adverse_effects": "Headache, nausea, abdominal pain",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Headache, nausea, abdominal pain",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "valsartan",
+      "drug_name": "Valsartan",
+      "category": "4. Cardiovascular (Blood Pressure, Cholesterol & Heart)",
+      "drug_class": "ARB",
+      "uses": "Hypertension, heart failure, post-MI",
+      "common_adverse_effects": "Hypotension, dizziness, elevated creatinine/K+",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Hypotension, dizziness, elevated creatinine/K+",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    },
+    {
+      "key": "vancomycin",
+      "drug_name": "Vancomycin",
+      "category": "Antibiotics",
+      "drug_class": "Glycopeptide antibiotic",
+      "uses": "Serious Gram-positive infections including MRSA",
+      "common_adverse_effects": "Infusion-related flushing/itching",
+      "allergic_reactions": "Rare anaphylaxis; infusion reaction is not necessarily allergy",
+      "serious_risks": "Nephrotoxicity, ototoxicity (less common); infusion reaction",
+      "routes": "IV; oral for selected intestinal indications",
+      "clinical_notes": "Antibiotic choice depends on infection, culture/local resistance, renal function and guidelines.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "warfarin",
+      "drug_name": "Warfarin",
+      "category": "Blood pressure & anticoagulants",
+      "drug_class": "Vitamin K antagonist anticoagulant",
+      "uses": "Prevention/treatment of thromboembolism",
+      "common_adverse_effects": "Bruising, bleeding",
+      "allergic_reactions": "Rare hypersensitivity",
+      "serious_risks": "Major bleeding; numerous food/drug interactions; fetal harm",
+      "routes": "Oral",
+      "clinical_notes": "Anticoagulants increase bleeding risk; verify indication, renal function and interactions.",
+      "emergency_relevance": "Variable",
+      "sources": [
+        "emergency_and_general_drug_reference.csv"
+      ]
+    },
+    {
+      "key": "zolpidem",
+      "drug_name": "Zolpidem",
+      "category": "8. CNS, Neurology & Mental Health",
+      "drug_class": "8. CNS, Neurology & Mental Health",
+      "uses": "Short-term insomnia",
+      "common_adverse_effects": "Dizziness, next-day drowsiness, complex sleep behaviors",
+      "allergic_reactions": "Rare hypersensitivity or rash",
+      "serious_risks": "Dizziness, next-day drowsiness, complex sleep behaviors",
+      "routes": "Oral / formulation-specific",
+      "clinical_notes": "",
+      "emergency_relevance": "General",
+      "sources": [
+        "100 Common Drugs — Uses and Side Effects.csv"
+      ]
+    }
+  ],
+  "reaction_phenotypes": [
+    {
+      "reaction_type": "Immediate hypersensitivity / urticaria",
+      "typical_timing": "Minutes to hours (often)",
+      "possible_features": "Itching, raised hives, flushing",
+      "interpretation": "Possible allergy; assess severity and context",
+      "guidance": "Record suspected drug, timing, symptoms, treatment and outcome."
+    },
+    {
+      "reaction_type": "Angioedema",
+      "typical_timing": "Minutes to hours (sometimes delayed)",
+      "possible_features": "Swelling of lips, tongue, face or throat",
+      "interpretation": "Potential airway emergency",
+      "guidance": "Document airway symptoms and suspected culprit; urgent clinical assessment."
+    },
+    {
+      "reaction_type": "Anaphylaxis",
+      "typical_timing": "Usually rapid; can be biphasic",
+      "possible_features": "Airway/breathing/circulation compromise; skin symptoms may be absent",
+      "interpretation": "Life-threatening emergency",
+      "guidance": "Treat as emergency; adrenaline is first-line under protocol; document exact exposure."
+    },
+    {
+      "reaction_type": "Bronchospasm",
+      "typical_timing": "Minutes to hours",
+      "possible_features": "Wheeze, breathlessness, chest tightness",
+      "interpretation": "May be allergic or pharmacological (e.g. NSAID sensitivity)",
+      "guidance": "Record objective respiratory findings and prior asthma/NSAID history."
+    },
+    {
+      "reaction_type": "Severe cutaneous adverse reaction (SCAR)",
+      "typical_timing": "Days to weeks (variable)",
+      "possible_features": "Blistering, skin pain/peeling, mucosal lesions, fever",
+      "interpretation": "Urgent medical emergency; includes SJS/TEN and DRESS",
+      "guidance": "Do not re-challenge without specialist assessment; document exact phenotype."
+    },
+    {
+      "reaction_type": "Serum sickness-like reaction",
+      "typical_timing": "Often days to weeks",
+      "possible_features": "Fever, rash, joint pain/swelling",
+      "interpretation": "Delayed immune-mediated reaction",
+      "guidance": "Record latency, symptoms and suspected medicine."
+    },
+    {
+      "reaction_type": "Drug-induced cytopenia",
+      "typical_timing": "Variable",
+      "possible_features": "Unusual bruising/bleeding, infections, pallor",
+      "interpretation": "Potentially serious adverse drug reaction",
+      "guidance": "Capture laboratory evidence and suspected drug; not automatically an allergy."
+    },
+    {
+      "reaction_type": "Drug-induced liver injury",
+      "typical_timing": "Variable",
+      "possible_features": "Jaundice, dark urine, itching, nausea, abnormal liver tests",
+      "interpretation": "Potentially serious adverse drug reaction",
+      "guidance": "Capture liver tests, timing and alternative causes."
+    },
+    {
+      "reaction_type": "Pharmacological adverse effect",
+      "typical_timing": "Dose- and drug-dependent",
+      "possible_features": "E.g. nausea, sedation, low blood sugar, bleeding",
+      "interpretation": "Not necessarily an allergy",
+      "guidance": "Store separately from allergy; include severity, dose and management."
+    }
+  ],
+  "drug_interactions": [
+    {
+      "group_a": "Opioids (morphine, fentanyl, tramadol)",
+      "group_b": "Benzodiazepines (midazolam, diazepam, lorazepam)",
+      "potential_interaction": "Additive sedation and respiratory depression",
+      "priority": "High",
+      "safety_note": "Avoid/monitor only under authorised clinical protocol; airway monitoring."
+    },
+    {
+      "group_a": "Warfarin",
+      "group_b": "NSAIDs (ibuprofen, diclofenac, naproxen, ketorolac)",
+      "potential_interaction": "Increased bleeding risk",
+      "priority": "High",
+      "safety_note": "Clinical review; assess bleeding and INR where relevant."
+    },
+    {
+      "group_a": "Nitrates (nitroglycerin)",
+      "group_b": "PDE-5 inhibitors (e.g. sildenafil)",
+      "potential_interaction": "Potentially profound hypotension",
+      "priority": "High",
+      "safety_note": "Contraindicated combination in relevant time window; verify medication history."
+    },
+    {
+      "group_a": "ACE inhibitors / ARBs (ramipril, enalapril, losartan, telmisartan)",
+      "group_b": "Potassium supplements / potassium-sparing diuretics",
+      "potential_interaction": "Hyperkalaemia risk",
+      "priority": "Moderate-High",
+      "safety_note": "Check renal function and potassium."
+    },
+    {
+      "group_a": "QT-prolonging medicines (e.g. amiodarone)",
+      "group_b": "Other QT-prolonging medicines (e.g. azithromycin, ondansetron, domperidone)",
+      "potential_interaction": "Additive QT prolongation / arrhythmia risk",
+      "priority": "High",
+      "safety_note": "Check ECG, electrolytes and current medicines."
+    },
+    {
+      "group_a": "Insulin / sulfonylureas (glimepiride)",
+      "group_b": "Missed meals, alcohol or other glucose-lowering medicines",
+      "potential_interaction": "Hypoglycaemia risk",
+      "priority": "High",
+      "safety_note": "Check glucose and clinical status."
+    },
+    {
+      "group_a": "SGLT2 inhibitors (empagliflozin, dapagliflozin)",
+      "group_b": "Acute illness, fasting, surgery or dehydration",
+      "potential_interaction": "Ketoacidosis risk, sometimes with near-normal glucose",
+      "priority": "High",
+      "safety_note": "Urgent assessment if symptoms suggest ketoacidosis."
+    },
+    {
+      "group_a": "Linezolid",
+      "group_b": "Serotonergic medicines",
+      "potential_interaction": "Serotonin syndrome risk",
+      "priority": "High",
+      "safety_note": "Medication reconciliation and clinician review."
+    },
+    {
+      "group_a": "Phenytoin / carbamazepine",
+      "group_b": "Many medicines (enzyme induction/inhibition)",
+      "potential_interaction": "Clinically significant altered drug levels/effects",
+      "priority": "Moderate-High",
+      "safety_note": "Use a validated interaction database; do not rely on this short list."
+    },
+    {
+      "group_a": "Methotrexate (not in this starter catalogue)",
+      "group_b": "NSAIDs / selected antibiotics",
+      "potential_interaction": "Potentially serious toxicity",
+      "priority": "High",
+      "safety_note": "Include in future expanded interaction module; specialist review."
+    }
+  ]
+}

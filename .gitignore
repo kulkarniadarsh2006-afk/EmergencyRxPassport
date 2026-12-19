@@ -1,0 +1,26 @@
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite Databases (contains user-registered clinical records)
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

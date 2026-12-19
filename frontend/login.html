@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — EmergencyRx Passport</title>
+  <link rel="stylesheet" href="/css/styles.css?v=20261217e" />
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-hero">
+      <div>
+        <div class="brand-lockup">
+          <img src="/assets/logo.svg" alt="EmergencyRx Passport Logo" />
+          <div>
+            <div class="brand-title">EmergencyRx Passport</div>
+            <div class="brand-subtitle">Biometric Emergency Medical ID Platform</div>
+          </div>
+        </div>
+
+        <h1>Precision emergency identity &amp; clinical history retrieval.</h1>
+        <p>
+          Built for field paramedics, hospital emergency departments, and medical administrators
+          to retrieve encrypted patient allergies, medications, and emergency contacts during trauma intake.
+        </p>
+
+        <div class="login-spec-grid">
+          <div class="spec-tile">
+            <div class="spec-tile-tag">Security</div>
+            <div class="spec-tile-title">AES-Fernet Encrypted Vault</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-tag">Biometrics</div>
+            <div class="spec-tile-title">Hardware SDK &amp; Simulation</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-tag">Multi-Agent</div>
+            <div class="spec-tile-title">6-Agent Non-Diagnostic Brief</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-tag">Handover</div>
+            <div class="spec-tile-title">Hospital ED Dispatch &amp; PDF</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-disclaimer">
+        <strong>Prototype Compliance Notice:</strong> Demonstration system with clearly labelled Biometric Simulation Mode.
+        Zero preloaded patient records exist at launch. Does not generate clinical diagnoses or treatment recommendations.
+      </div>
+    </section>
+
+    <section class="login-form-panel">
+      <h2>Authorized Personnel Sign In</h2>
+      <p class="muted">Authenticate with Administrator, Paramedic, or Hospital Staff credentials.</p>
+
+      <div id="loginError" class="alert-banner red mb-20" style="display:none;"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="username">Username or Email</label>
+          <input class="form-control" id="username" name="username" type="text" required autocomplete="username" placeholder="admin, paramedic, or staff" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%; margin-top:8px;">
+          Sign In to Command Center
+        </button>
+      </form>
+
+      <div class="role-quick-fill">
+        <div class="role-quick-fill-label">Quick-Fill Role Accounts</div>
+        <div class="role-pills">
+          <button type="button" class="role-pill-btn" data-role="admin">Administrator</button>
+          <button type="button" class="role-pill-btn" data-role="paramedic">Paramedic</button>
+          <button type="button" class="role-pill-btn" data-role="staff">Hospital Staff</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/auth.js?v=20261217e"></script>
+</body>
+</html>

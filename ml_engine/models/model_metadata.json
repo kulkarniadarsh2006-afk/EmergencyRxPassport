@@ -1,0 +1,17 @@
+{
+  "model_name": "Pharmacology_LogReg_Interactions_v2",
+  "selected_architecture": "TF-IDF + Pharmacology Class Features + Balanced LogisticRegression",
+  "drug_catalog_count": 164,
+  "classes": [
+    "amber",
+    "none",
+    "red"
+  ],
+  "test_metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "red_recall": 1.0,
+    "amber_recall": 1.0,
+    "none_recall": 1.0
+  }
+}
