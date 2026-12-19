@@ -63,44 +63,38 @@ async function renderBiometricView() {
             ${
               allPatients.length > 0
                 ? `
-              <div class="form-label" style="margin-bottom:8px;">Registered Patients (Click to Select for Simulated Scan)</div>
-              <div class="candidate-grid" id="candidateCardsGrid">
-                ${allPatients
-                  .map(
-                    (p, idx) => `
-                  <button type="button" class="candidate-card ${idx === 0 ? "selected" : ""}" data-pid="${p.id}">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-                      <strong style="color:var(--navy-900); font-size:0.9rem;">${escapeHtml(p.full_name)}</strong>
-                      ${
-                        p.biometric_enrolled
-                          ? `<span class="badge badge-green">Enrolled</span>`
-                          : `<span class="badge badge-amber">Not Enrolled</span>`
-                      }
-                    </div>
-                    <div style="font-size:0.76rem; color:var(--text-muted);">
-                      <code>${escapeHtml(p.patient_uid)}</code> &bull; Blood: ${escapeHtml(p.blood_group)}
-                    </div>
-                  </button>
-                `
-                  )
-                  .join("")}
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                <label class="form-label" for="bioPatientSearchInput" style="margin:0;">Select Registered Patient (${allPatients.length})</label>
+                <span id="bioFilteredCount" style="font-size:0.75rem; color:var(--text-muted);">Showing ${allPatients.length} patient(s)</span>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="enrolledPatientSelect">Selected Patient</label>
-                <select class="form-control" id="enrolledPatientSelect">
-                  ${allPatients
-                    .map(
-                      (p) =>
-                        `<option value="${p.id}">${escapeHtml(p.full_name)} (${escapeHtml(p.patient_uid)}) — ${
-                          p.biometric_enrolled
-                            ? `Enrolled: ${escapeHtml(p.biometric_finger_label || "Simulated")}`
-                            : "Not Enrolled Yet"
-                        }</option>`
-                    )
-                    .join("")}
+              <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                <input class="form-control" id="bioPatientSearchInput" type="text" placeholder="Search by name, ERX ID, or blood group..." style="flex:1; min-width:180px;" />
+                <select class="form-control" id="bioEnrollFilterSelect" style="width:145px;">
+                  <option value="all">All Status</option>
+                  <option value="enrolled">Enrolled Only</option>
+                  <option value="unenrolled">Not Enrolled</option>
                 </select>
               </div>
+
+              <div id="candidateListBox" style="max-height:245px; overflow-y:auto; border:1px solid var(--border-soft); border-radius:10px; background:#ffffff; margin-bottom:12px;">
+                ${renderBiometricPatientListRows(allPatients, selectedPatientId)}
+              </div>
+
+              <div id="bioSelectedSummary" style="padding:8px 12px; border-radius:8px; background:var(--bg-subtle); border:1px solid var(--border-soft); font-size:0.82rem; margin-bottom:12px;"></div>
+
+              <select class="form-control" id="enrolledPatientSelect" style="display:none;">
+                ${allPatients
+                  .map(
+                    (p) =>
+                      `<option value="${p.id}">${escapeHtml(p.full_name)} (${escapeHtml(p.patient_uid)}) — ${
+                        p.biometric_enrolled
+                          ? `Enrolled: ${escapeHtml(p.biometric_finger_label || "Simulated")}`
+                          : "Not Enrolled Yet"
+                      }</option>`
+                  )
+                  .join("")}
+              </select>
 
               <div id="unenrolledNoticeMount"></div>
 
@@ -178,15 +172,59 @@ async function renderBiometricView() {
 
     const selectEl = document.getElementById("enrolledPatientSelect");
     const noticeMount = document.getElementById("unenrolledNoticeMount");
+    const listBox = document.getElementById("candidateListBox");
+    const searchInput = document.getElementById("bioPatientSearchInput");
+    const filterSelect = document.getElementById("bioEnrollFilterSelect");
+    const filteredCountEl = document.getElementById("bioFilteredCount");
+    const selectedSummaryEl = document.getElementById("bioSelectedSummary");
+
+    const bindListRowClicks = () => {
+      if (!listBox) return;
+      listBox.querySelectorAll(".bio-list-row").forEach((row) => {
+        row.addEventListener("click", () => syncSelectionUI(row.getAttribute("data-pid")));
+      });
+    };
+
+    const applyPatientListFilter = () => {
+      if (!listBox) return;
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const mode = filterSelect ? filterSelect.value : "all";
+      const filtered = allPatients.filter((p) => {
+        if (mode === "enrolled" && !p.biometric_enrolled) return false;
+        if (mode === "unenrolled" && p.biometric_enrolled) return false;
+        if (!q) return true;
+        return (
+          String(p.full_name || "").toLowerCase().includes(q) ||
+          String(p.patient_uid || "").toLowerCase().includes(q) ||
+          String(p.blood_group || "").toLowerCase().includes(q)
+        );
+      });
+      listBox.innerHTML = renderBiometricPatientListRows(filtered, selectedPatientId);
+      if (filteredCountEl) filteredCountEl.textContent = `Showing ${filtered.length} of ${allPatients.length}`;
+      bindListRowClicks();
+    };
 
     const syncSelectionUI = (pid) => {
       selectedPatientId = Number(pid);
       if (selectEl) selectEl.value = String(selectedPatientId);
-      document.querySelectorAll("#candidateCardsGrid .candidate-card").forEach((card) => {
-        card.classList.toggle("selected", Number(card.getAttribute("data-pid")) === selectedPatientId);
-      });
+      if (listBox) {
+        listBox.querySelectorAll(".bio-list-row").forEach((row) => {
+          const active = Number(row.getAttribute("data-pid")) === selectedPatientId;
+          row.style.background = active ? "#eff6ff" : "#ffffff";
+          row.style.borderLeft = active ? "4px solid var(--cyan-600)" : "4px solid transparent";
+        });
+      }
 
       const pat = allPatients.find((x) => x.id === selectedPatientId);
+      if (selectedSummaryEl && pat) {
+        selectedSummaryEl.innerHTML = `
+          Selected Patient: <strong>${escapeHtml(pat.full_name)}</strong>
+          (<code>${escapeHtml(pat.patient_uid)}</code> &bull; Blood: <strong>${escapeHtml(pat.blood_group)}</strong>)
+          &bull; <span class="badge ${pat.biometric_enrolled ? "badge-green" : "badge-amber"}">${
+            pat.biometric_enrolled ? "Enrolled" : "Not Enrolled"
+          }</span>
+        `;
+      }
       if (!noticeMount) return;
       if (pat && !pat.biometric_enrolled) {
         noticeMount.innerHTML = `
@@ -241,9 +279,9 @@ async function renderBiometricView() {
     };
 
     if (allPatients.length > 0) {
-      document.querySelectorAll("#candidateCardsGrid .candidate-card").forEach((card) => {
-        card.addEventListener("click", () => syncSelectionUI(card.getAttribute("data-pid")));
-      });
+      bindListRowClicks();
+      if (searchInput) searchInput.addEventListener("input", applyPatientListFilter);
+      if (filterSelect) filterSelect.addEventListener("change", applyPatientListFilter);
       if (selectEl) {
         selectEl.addEventListener("change", (e) => syncSelectionUI(e.target.value));
       }
@@ -342,4 +380,41 @@ async function renderBiometricView() {
   } catch (err) {
     container.innerHTML = `<div class="alert-banner red">${escapeHtml(err.message)}</div>`;
   }
+}
+
+function renderBiometricPatientListRows(patients, selectedId) {
+  if (!patients || !patients.length) {
+    return `<div style="padding:14px; text-align:center; font-size:0.82rem; color:var(--text-muted);">No matching patients found.</div>`;
+  }
+  return patients
+    .map((p) => {
+      const isActive = Number(p.id) === Number(selectedId);
+      return `
+        <button
+          type="button"
+          class="bio-list-row"
+          data-pid="${p.id}"
+          style="width:100%; text-align:left; border:none; border-bottom:1px solid var(--border-soft); border-left:4px solid ${
+            isActive ? "var(--cyan-600)" : "transparent"
+          }; background:${
+            isActive ? "#eff6ff" : "#ffffff"
+          }; padding:9px 12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px;"
+        >
+          <div style="min-width:0;">
+            <div style="font-weight:700; font-size:0.88rem; color:var(--navy-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${escapeHtml(p.full_name)}
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">
+              <code>${escapeHtml(p.patient_uid)}</code>
+              &bull; Age: ${p.age !== null && p.age !== undefined ? escapeHtml(p.age) : "?"}
+              &bull; Blood: ${escapeHtml(p.blood_group || "Unknown")}
+            </div>
+          </div>
+          <span class="badge ${p.biometric_enrolled ? "badge-green" : "badge-amber"}" style="flex-shrink:0;">
+            ${p.biometric_enrolled ? "Enrolled" : "Not Enrolled"}
+          </span>
+        </button>
+      `;
+    })
+    .join("");
 }
