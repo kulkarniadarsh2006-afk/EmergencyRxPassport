@@ -1,0 +1,187 @@
+[
+  {
+    "patient": {
+      "full_name": "rohith gouda",
+      "date_of_birth": "2007-03-08",
+      "age": 19,
+      "gender": "Male",
+      "phone": "",
+      "address": "navodaya clg",
+      "blood_group": "Unknown",
+      "blood_group_verified": false,
+      "record_status": "Pending Review",
+      "data_source": "Patient Self-Report",
+      "consent_given": true
+    },
+    "medical_history": {
+      "existing_conditions": "fever cold headache",
+      "chronic_diseases": "epilepsy seizures",
+      "relevant_history": "pacemaker",
+      "additional_notes": "",
+      "source": "Patient Self-Report",
+      "verification_status": "Verified",
+      "last_updated_at": "2026-12-17T04:41:11.497951+00:00"
+    },
+    "allergies": [],
+    "medications": [],
+    "surgeries": [],
+    "emergency_contacts": [],
+    "biometric_enrolled": true,
+    "finger_label": "Right Index (Simulated)"
+  },
+  {
+    "patient": {
+      "full_name": "pavan kumar",
+      "date_of_birth": "2006-10-23",
+      "age": 20,
+      "gender": "Male",
+      "phone": "8861932986",
+      "address": "navodaya clg",
+      "blood_group": "AB+",
+      "blood_group_verified": true,
+      "record_status": "Patient-Reported",
+      "data_source": "Patient Self-Report",
+      "consent_given": true
+    },
+    "medical_history": {
+      "existing_conditions": "fever cold headache cough throat pains aids",
+      "chronic_diseases": "diabetis asthama epilepsy",
+      "relevant_history": "",
+      "additional_notes": "he has epileptic disorders",
+      "source": "Patient Self-Report",
+      "verification_status": "Patient-Reported",
+      "last_updated_at": "2026-12-17T05:14:22.489195+00:00"
+    },
+    "allergies": [
+      {
+        "id": 3,
+        "patient_id": 2,
+        "allergen": "aspirin",
+        "reaction": "swelling",
+        "severity": "Mild",
+        "source": "Patient Self-Report",
+        "verification_status": "Verified",
+        "recorded_at": "2026-12-17T05:14:22.489195+00:00"
+      }
+    ],
+    "medications": [],
+    "surgeries": [],
+    "emergency_contacts": [],
+    "biometric_enrolled": true,
+    "finger_label": "Right Index (Simulated)"
+  },
+  {
+    "patient": {
+      "full_name": "ganesh",
+      "date_of_birth": "2004-06-09",
+      "age": 22,
+      "gender": "Male",
+      "phone": "8345612309",
+      "address": "navodaya clg",
+      "blood_group": "A-",
+      "blood_group_verified": false,
+      "record_status": "Verified",
+      "data_source": "Patient Self-Report (2016)",
+      "consent_given": true
+    },
+    "medical_history": {
+      "existing_conditions": "cold cough fever",
+      "chronic_diseases": "asthama",
+      "relevant_history": "pacemaker",
+      "additional_notes": "",
+      "source": "Patient Self-Report (2016)",
+      "verification_status": "Patient-Reported",
+      "last_updated_at": "2026-12-18T05:45:42.017135+00:00"
+    },
+    "allergies": [
+      {
+        "id": 4,
+        "patient_id": 3,
+        "allergen": "paracetamol",
+        "reaction": "itching,redness",
+        "severity": "Mild",
+        "source": "Patient Self-Report",
+        "verification_status": "Patient-Reported",
+        "recorded_at": "2026-12-18T05:45:42.017135+00:00"
+      }
+    ],
+    "medications": [],
+    "surgeries": [],
+    "emergency_contacts": [],
+    "biometric_enrolled": true,
+    "finger_label": "Left Thumb (Simulated)"
+  },
+  {
+    "patient": {
+      "full_name": "leo das",
+      "date_of_birth": "2005-06-22",
+      "age": 21,
+      "gender": "Unspecified",
+      "phone": "8256372828",
+      "address": "hyderabad",
+      "blood_group": "AB+",
+      "blood_group_verified": false,
+      "record_status": "Patient-Reported",
+      "data_source": "Patient Self-Report",
+      "consent_given": true
+    },
+    "medical_history": {
+      "existing_conditions": "fever headache cold",
+      "chronic_diseases": "diabeties type 1",
+      "relevant_history": "",
+      "additional_notes": "",
+      "source": "Patient Self-Report",
+      "verification_status": "Patient-Reported",
+      "last_updated_at": "2026-12-18T07:44:17.008626+00:00"
+    },
+    "allergies": [
+      {
+        "id": 12,
+        "patient_id": 4,
+        "allergen": "atropine",
+        "reaction": "anaphylaxis, trouble in breathing",
+        "severity": "Mild",
+        "source": "Patient Self-Report",
+        "verification_status": "Patient-Reported",
+        "recorded_at": "2026-12-18T07:44:17.008626+00:00"
+      },
+      {
+        "id": 13,
+        "patient_id": 4,
+        "allergen": "ibuprofen",
+        "reaction": "anaphylaxis,rash,nasal congestion",
+        "severity": "Mild",
+        "source": "Patient Self-Report",
+        "verification_status": "Patient-Reported",
+        "recorded_at": "2026-12-18T07:44:17.008626+00:00"
+      },
+      {
+        "id": 14,
+        "patient_id": 4,
+        "allergen": "salbutamol",
+        "reaction": "swelling",
+        "severity": "Moderate",
+        "source": "Patient Self-Report",
+        "verification_status": "Patient-Reported",
+        "recorded_at": "2026-12-18T07:44:17.008626+00:00"
+      }
+    ],
+    "medications": [
+      {
+        "id": 5,
+        "patient_id": 4,
+        "medication_name": "paracetamol",
+        "dosage": "500 mg",
+        "frequency": "twice daily",
+        "status": "Current",
+        "source": "Patient Self-Report",
+        "verification_status": "Patient-Reported",
+        "recorded_at": "2026-12-18T07:44:17.008626+00:00"
+      }
+    ],
+    "surgeries": [],
+    "emergency_contacts": [],
+    "biometric_enrolled": true,
+    "finger_label": "Left Index (Simulated)"
+  }
+]

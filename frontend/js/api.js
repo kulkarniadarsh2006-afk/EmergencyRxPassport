@@ -58,19 +58,54 @@ async function apiRequest(path, options = {}) {
     headers["Authorization"] = `Bearer ${AppState.token}`;
   }
 
-  const res = await fetch(path, { ...options, headers });
+  let res = null;
+  let lastNetErr = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      res = await fetch(path, { ...options, headers });
+      if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < 3) {
+        await new Promise((r) => setTimeout(r, 2500));
+        continue;
+      }
+      break;
+    } catch (err) {
+      lastNetErr = err;
+      if (attempt < 3) {
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+    }
+  }
+  if (!res) {
+    const netErr = new Error((lastNetErr && lastNetErr.message) || "Unable to reach server. Please check connection or retry.");
+    netErr.status = 0;
+    throw netErr;
+  }
+
   if (res.status === 401) {
     localStorage.removeItem("erx_token");
     localStorage.removeItem("erx_user");
     window.location.href = "/login.html";
-    throw new Error("Session expired or unauthorized.");
+    const authErr = new Error("Session expired or unauthorized.");
+    authErr.status = 401;
+    throw authErr;
   }
 
   const isJson = (res.headers.get("content-type") || "").includes("application/json");
-  const data = isJson ? await res.json() : await res.text();
+  let data = null;
+  try {
+    data = isJson ? await res.json() : await res.text();
+  } catch (_) {
+    data = null;
+  }
   if (!res.ok) {
-    const detail = (data && data.detail) || "Request failed.";
-    throw new Error(detail);
+    const detail =
+      (data && typeof data === "object" && data.detail) ||
+      (res.status === 502 || res.status === 503 || res.status === 504
+        ? "Server is waking up on cloud hosting. Please retry in a few seconds."
+        : `Request failed (HTTP ${res.status}).`);
+    const apiErr = new Error(detail);
+    apiErr.status = res.status;
+    throw apiErr;
   }
   return data;
 }

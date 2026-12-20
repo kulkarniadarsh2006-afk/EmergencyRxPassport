@@ -269,9 +269,26 @@ async function bootstrapApp() {
     });
 
     navigateTo("dashboard");
-  } catch (_) {
-    localStorage.removeItem("erx_token");
-    window.location.href = "/login.html";
+  } catch (err) {
+    if (err && err.status === 401) {
+      localStorage.removeItem("erx_token");
+      localStorage.removeItem("erx_user");
+      window.location.href = "/login.html";
+      return;
+    }
+    const container = document.getElementById("viewContainer");
+    if (container) {
+      container.innerHTML = `
+        <div class="card">
+          <div class="alert-banner amber mb-20">
+            <div>
+              <strong>Server Connection Notice:</strong> ${escapeHtml((err && err.message) || "Unable to reach the server right now. Cloud free tier may be waking up.")}
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.location.reload()">Retry</button>
+          </div>
+        </div>
+      `;
+    }
   }
 }
 

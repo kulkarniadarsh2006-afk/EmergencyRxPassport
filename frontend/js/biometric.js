@@ -202,6 +202,9 @@ async function renderBiometricView() {
       listBox.innerHTML = renderBiometricPatientListRows(filtered, selectedPatientId);
       if (filteredCountEl) filteredCountEl.textContent = `Showing ${filtered.length} of ${allPatients.length}`;
       bindListRowClicks();
+      if (filtered.length > 0 && !filtered.some((p) => Number(p.id) === Number(selectedPatientId))) {
+        syncSelectionUI(filtered[0].id);
+      }
     };
 
     const syncSelectionUI = (pid) => {
@@ -314,10 +317,11 @@ async function renderBiometricView() {
         const observedSymptoms = symptomRaw
           ? symptomRaw.split(",").map((s) => s.trim()).filter(Boolean)
           : [];
+        const targetPid = selectedPatientId || (document.getElementById("enrolledPatientSelect") ? parseInt(document.getElementById("enrolledPatientSelect").value, 10) : null);
         const body = useSandbox
           ? { use_testing_sandbox: true, observed_symptoms: observedSymptoms, notes: "Isolated Testing Sandbox run" }
           : {
-              patient_id: parseInt(document.getElementById("enrolledPatientSelect").value, 10),
+              patient_id: targetPid,
               observed_symptoms: observedSymptoms,
               notes: document.getElementById("scanNotesInput").value.trim(),
             };
@@ -342,10 +346,11 @@ async function renderBiometricView() {
             </ul>
           `;
           AppState.activeEmergencyContext = res;
-          document.getElementById("biometricEmergencyProfileMount").innerHTML =
-            renderEmergencyProfileMarkup(res);
+          const profileMount = document.getElementById("biometricEmergencyProfileMount");
+          profileMount.innerHTML = renderEmergencyProfileMarkup(res);
           bindEmergencyProfileActions(res);
           showToast("Simulated identification complete. Emergency profile retrieved.");
+          profileMount.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
           statusText.textContent = "No Matching Template Found";
           subText.textContent = "Selected patient has not completed simulated biometric enrollment.";
@@ -361,7 +366,9 @@ async function renderBiometricView() {
         pad.classList.remove("scanning");
         bar.style.width = "0%";
         statusText.textContent = "Scan Failed";
-        showToast(err.message, true);
+        subText.textContent = (err && err.message) || "Unable to complete simulated identification.";
+        traceBox.innerHTML = `<div class="badge badge-red" style="margin-bottom:8px;">SCAN ERROR</div><div>${escapeHtml((err && err.message) || "Request failed. Please retry.")}</div>`;
+        showToast((err && err.message) || "Scan failed.", true);
       } finally {
         if (scanBtn) scanBtn.disabled = false;
       }

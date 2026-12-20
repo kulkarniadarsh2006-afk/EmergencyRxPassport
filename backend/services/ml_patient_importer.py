@@ -6,6 +6,7 @@ so fresh local installations start completely empty unless configured).
 """
 
 import csv
+import json
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -21,6 +22,7 @@ from backend.schemas.patient import (
 from backend.services.patient_service import register_patient
 
 ML_CASES_CSV = BASE_DIR / "ml_engine" / "data" / "ml_patient_cases_100.csv"
+USER_CASES_JSON = BASE_DIR / "ml_engine" / "data" / "user_registered_cases.json"
 
 
 def _parse_blood_group(raw: str) -> str:
@@ -52,6 +54,115 @@ def _map_severity(raw: str) -> str:
     if "mild" in s:
         return "Mild"
     return "Unknown"
+
+
+def import_user_registered_cases(actor: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Restore user-registered patient profiles from user_registered_cases.json idempotently."""
+    if not USER_CASES_JSON.exists():
+        return {"imported": 0, "skipped": 0}
+
+    if actor is None:
+        actor = db.query_one("users", {"username": "admin"}) or {"id": 1, "full_name": "System Administrator"}
+
+    existing_rows = db.query_all("patients")
+    existing_keys = {
+        (str(r.get("full_name", "")).strip().lower(), str(r.get("date_of_birth") or "").strip())
+        for r in existing_rows
+    }
+
+    imported = 0
+    skipped = 0
+    try:
+        user_cases = json.loads(USER_CASES_JSON.read_text(encoding="utf-8"))
+    except Exception:
+        user_cases = []
+
+    for entry in user_cases:
+        pinfo = entry.get("patient") or {}
+        full_name = str(pinfo.get("full_name") or "").strip()
+        if not full_name:
+            continue
+        dob = (str(pinfo.get("date_of_birth") or "").strip()) or None
+        key = (full_name.lower(), dob or "")
+        if key in existing_keys:
+            skipped += 1
+            continue
+        mh = entry.get("medical_history") or {}
+        allergies = [
+            AllergyIn(
+                allergen=str(a.get("allergen") or "").strip(),
+                reaction=str(a.get("reaction") or "").strip(),
+                severity=str(a.get("severity") or "Unknown").strip(),
+                source=str(a.get("source") or pinfo.get("data_source") or "Patient Self-Report").strip(),
+                verification_status=str(a.get("verification_status") or "Patient-Reported").strip(),
+            )
+            for a in (entry.get("allergies") or [])
+            if str(a.get("allergen") or "").strip()
+        ]
+        meds = [
+            MedicationIn(
+                medication_name=str(m.get("medication_name") or "").strip(),
+                dosage=str(m.get("dosage") or "").strip(),
+                frequency=str(m.get("frequency") or "").strip(),
+                status=str(m.get("status") or "Current").strip(),
+                source=str(m.get("source") or pinfo.get("data_source") or "Patient Self-Report").strip(),
+                verification_status=str(m.get("verification_status") or "Patient-Reported").strip(),
+            )
+            for m in (entry.get("medications") or [])
+            if str(m.get("medication_name") or "").strip()
+        ]
+        surgeries = [
+            SurgeryIn(
+                procedure_name=str(s.get("procedure_name") or "").strip(),
+                surgery_date=str(s.get("surgery_date") or "").strip(),
+                notes=str(s.get("notes") or "").strip(),
+                source=str(s.get("source") or pinfo.get("data_source") or "Patient Self-Report").strip(),
+                verification_status=str(s.get("verification_status") or "Patient-Reported").strip(),
+            )
+            for s in (entry.get("surgeries") or [])
+            if str(s.get("procedure_name") or "").strip()
+        ]
+        contacts = [
+            EmergencyContactIn(
+                contact_name=str(c.get("contact_name") or "").strip(),
+                relationship=str(c.get("relationship") or "").strip(),
+                phone=str(c.get("phone") or "").strip(),
+                is_primary=bool(c.get("is_primary", True)),
+                source=str(c.get("source") or pinfo.get("data_source") or "Patient Self-Report").strip(),
+                verification_status=str(c.get("verification_status") or "Patient-Reported").strip(),
+            )
+            for c in (entry.get("emergency_contacts") or [])
+            if str(c.get("contact_name") or "").strip() and str(c.get("phone") or "").strip()
+        ]
+        payload = PatientCreate(
+            full_name=full_name,
+            date_of_birth=dob,
+            age=pinfo.get("age"),
+            gender=str(pinfo.get("gender") or "Unspecified").strip(),
+            phone=str(pinfo.get("phone") or "").strip(),
+            address=str(pinfo.get("address") or "").strip(),
+            blood_group=str(pinfo.get("blood_group") or "Unknown").strip(),
+            blood_group_verified=bool(pinfo.get("blood_group_verified", False)),
+            record_status=str(pinfo.get("record_status") or "Patient-Reported").strip(),
+            data_source=str(pinfo.get("data_source") or "Patient Self-Report").strip(),
+            consent_given=bool(pinfo.get("consent_given", True)),
+            enroll_biometric_simulation=bool(entry.get("biometric_enrolled", True)),
+            finger_label=str(entry.get("finger_label") or "Right Index (Simulated)").strip(),
+            existing_conditions=str(mh.get("existing_conditions") or "").strip(),
+            chronic_diseases=str(mh.get("chronic_diseases") or "").strip(),
+            relevant_history=str(mh.get("relevant_history") or "").strip(),
+            additional_notes=str(mh.get("additional_notes") or "").strip(),
+            medical_history_verification=str(mh.get("verification_status") or "Patient-Reported").strip(),
+            allergies=allergies,
+            medications=meds,
+            surgeries=surgeries,
+            emergency_contacts=contacts,
+        )
+        register_patient(payload, actor)
+        existing_keys.add(key)
+        imported += 1
+
+    return {"imported": imported, "skipped": skipped}
 
 
 def import_ml_patient_cases(actor: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:

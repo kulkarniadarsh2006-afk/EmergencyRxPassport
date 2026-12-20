@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In — EmergencyRx Passport</title>
-  <link rel="stylesheet" href="/css/styles.css?v=20261217e" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261220a" />
 </head>
 <body class="login-body">
   <main class="login-shell">
@@ -54,6 +54,10 @@
       <h2>Authorized Personnel Sign In</h2>
       <p class="muted">Authenticate with Administrator, Paramedic, or Hospital Staff credentials.</p>
 
+      <div id="loginServerStatus" class="alert-banner blue mb-20" style="padding:10px 12px; font-size:0.82rem;">
+        Checking server connection...
+      </div>
+
       <div id="loginError" class="alert-banner red mb-20" style="display:none;"></div>
 
       <form id="loginForm">
@@ -81,6 +85,6 @@
     </section>
   </main>
 
-  <script src="/js/auth.js?v=20261217e"></script>
+  <script src="/js/auth.js?v=20261220a"></script>
 </body>
 </html>
