@@ -87,7 +87,7 @@ def get_dashboard_summary(
         "recent_registrations": recent_registrations,
         "recent_identifications": recent_identifications,
         "scanner_status": {
-            "active_mode": "SIMULATION",
+            "active_mode": "HARDWARE_CONNECTED" if hw_status.connected else "SIMULATION",
             "simulation": sim_status.__dict__,
             "hardware_sdk": hw_status.__dict__,
         },

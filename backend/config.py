@@ -34,6 +34,12 @@ class Settings:
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip()
     SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 
+    FIREBASE_CREDENTIALS_PATH: str = os.getenv("FIREBASE_CREDENTIALS_PATH", "").strip()
+    FIREBASE_SERVICE_ACCOUNT_JSON: str = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON", "").strip()
+    FIREBASE_PROJECT_ID: str = os.getenv("FIREBASE_PROJECT_ID", "").strip()
+
+    BIOMETRIC_SDK_ENDPOINT: str = os.getenv("BIOMETRIC_SDK_ENDPOINT", "").strip()
+
     DEFAULT_ADMIN_PASSWORD: str = os.getenv(
         "DEFAULT_ADMIN_PASSWORD", "Admin@EmergencyRx2026"
     )

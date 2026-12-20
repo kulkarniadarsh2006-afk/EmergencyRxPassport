@@ -18,17 +18,73 @@ async function renderBiometricView() {
     const enrolledCount = allPatients.filter((p) => p.biometric_enrolled).length;
     const hw = statusData.hardware_sdk;
     const sim = statusData.simulation;
+    if (typeof updateLiveScannerIndicator === "function") {
+      updateLiveScannerIndicator(hw);
+    }
 
     let selectedPatientId = allPatients.length ? allPatients[0].id : null;
 
     container.innerHTML = `
-      <div class="alert-banner blue mb-20">
+      <div class="alert-banner ${hw.connected ? "green" : "blue"} mb-20">
         <div>
-          <strong>SIMULATION MODE NOTICE:</strong> ${escapeHtml(sim.message)}
-          External hardware SDK status: <strong>${escapeHtml(hw.sdk_name)}</strong> (${hw.connected ? "Connected" : "Disconnected"}).
+          <strong>${hw.connected ? "EXTERNAL HARDWARE CONNECTED:" : "SIMULATION MODE NOTICE:"}</strong>
+          ${escapeHtml(hw.connected ? hw.message : sim.message)}
+          External hardware SDK status: <strong>${escapeHtml(hw.sdk_name)}</strong> (${hw.connected ? "LIVE" : "Disconnected"}).
           Built-in laptop fingerprint login APIs are intentionally NOT used.
         </div>
-        <span class="badge badge-blue">Simulation Ready</span>
+        <span class="badge ${hw.connected ? "badge-green" : "badge-blue"}">${hw.connected ? "HARDWARE LIVE" : "Simulation Ready"}</span>
+      </div>
+
+      <div class="card mb-20" id="hardwareScannerPanel" style="border-left: 4px solid ${hw.connected ? "#10b981" : "var(--cyan-500)"};">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="card-title" style="display:flex; align-items:center; gap:8px;">
+              <span class="status-dot ${hw.connected ? "live" : "sim"}"></span>
+              External Fingerprint Hardware Scanner Connection
+            </h2>
+            <p class="card-subtitle">
+              Connect an external USB / Serial biometric scanner or local Vendor SDK bridge (e.g. RD Service). Connected devices display live across the header bar and dashboard.
+            </p>
+          </div>
+          <span class="badge ${hw.connected ? "badge-green" : "badge-amber"}">
+            ${hw.connected ? "CONNECTED — LIVE" : "DISCONNECTED — STANDBY"}
+          </span>
+        </div>
+
+        ${
+          hw.connected
+            ? `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:12px; margin-bottom:12px; font-size:0.83rem;">
+            <div><strong>Device:</strong> ${escapeHtml(hw.device_name || "External Scanner")}</div>
+            <div><strong>Transport:</strong> ${escapeHtml(hw.transport || "USB")}</div>
+            <div><strong>VID / PID:</strong> ${escapeHtml(hw.vendor_id || "N/A")} / ${escapeHtml(hw.product_id || "N/A")}</div>
+            <div><strong>SDK Driver:</strong> ${hw.sdk_driver_verified ? "Verified Active" : "Device Link Only (Sim Match)"}</div>
+            <div><strong>Connected At:</strong> ${escapeHtml(formatDate(hw.connected_at))}</div>
+          </div>
+        `
+            : ""
+        }
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" id="connectUsbScannerBtn">
+            Connect USB Scanner (WebUSB)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="connectSerialScannerBtn">
+            Connect Serial Sensor (WebSerial)
+          </button>
+          <div style="display:flex; gap:6px; flex:1; min-width:250px; align-items:center;">
+            <input class="form-control" id="hwSdkEndpointInput" type="text" value="${escapeHtml(hw.sdk_endpoint || statusData.configured_sdk_endpoint || "http://127.0.0.1:11100")}" placeholder="Local SDK URL (e.g. http://127.0.0.1:11100)" style="padding:7px 10px; font-size:0.82rem;" />
+            <button type="button" class="btn btn-outline btn-sm" id="probeSdkBridgeBtn" style="white-space:nowrap;">
+              Probe Local SDK
+            </button>
+          </div>
+          ${
+            hw.connected
+              ? `<button type="button" class="btn btn-danger btn-sm" id="disconnectScannerBtn">Disconnect Scanner</button>`
+              : ""
+          }
+        </div>
+        <div id="hwActionFeedback" style="margin-top:8px; font-size:0.8rem; color:var(--text-secondary);"></div>
       </div>
 
       <div class="grid-2 mb-20">
@@ -378,6 +434,119 @@ async function renderBiometricView() {
     if (startBtn) startBtn.addEventListener("click", () => runScan(false));
     const sandboxBtn = document.getElementById("runSandboxTestBtn");
     if (sandboxBtn) sandboxBtn.addEventListener("click", () => runScan(true));
+
+    const hwFeedback = document.getElementById("hwActionFeedback");
+    const usbBtn = document.getElementById("connectUsbScannerBtn");
+    if (usbBtn) {
+      usbBtn.addEventListener("click", async () => {
+        if (!navigator.usb || typeof navigator.usb.requestDevice !== "function") {
+          const msg = "WebUSB is not available in this browser context. Use Chrome/Edge over HTTPS or localhost, or use Probe Local SDK.";
+          if (hwFeedback) hwFeedback.innerHTML = `<span style="color:#b45309;">${escapeHtml(msg)}</span>`;
+          showToast(msg, true);
+          return;
+        }
+        try {
+          const device = await navigator.usb.requestDevice({ filters: [] });
+          if (!device) return;
+          const res = await apiRequest("/api/biometric/hardware/connect", {
+            method: "POST",
+            body: JSON.stringify({
+              device_name: device.productName || device.manufacturerName || "USB Fingerprint Scanner",
+              transport: "WebUSB",
+              vendor_id: device.vendorId ? `0x${device.vendorId.toString(16).padStart(4, "0")}` : null,
+              product_id: device.productId ? `0x${device.productId.toString(16).padStart(4, "0")}` : null,
+              serial_number: device.serialNumber || null,
+            }),
+          });
+          if (typeof updateLiveScannerIndicator === "function") updateLiveScannerIndicator(res.hardware_sdk);
+          showToast(`External USB scanner connected live: ${res.hardware_sdk.device_name}`);
+          renderBiometricView();
+        } catch (err) {
+          const msg = (err && err.name === "NotFoundError") ? "No external USB scanner was selected in browser device picker." : ((err && err.message) || "USB scanner pairing failed.");
+          if (hwFeedback) hwFeedback.textContent = msg;
+        }
+      });
+    }
+
+    const serialBtn = document.getElementById("connectSerialScannerBtn");
+    if (serialBtn) {
+      serialBtn.addEventListener("click", async () => {
+        if (!navigator.serial || typeof navigator.serial.requestPort !== "function") {
+          const msg = "WebSerial is not available in this browser. Use Chrome/Edge over HTTPS or localhost, or use Probe Local SDK.";
+          if (hwFeedback) hwFeedback.innerHTML = `<span style="color:#b45309;">${escapeHtml(msg)}</span>`;
+          showToast(msg, true);
+          return;
+        }
+        try {
+          const port = await navigator.serial.requestPort();
+          const info = (port && typeof port.getInfo === "function") ? port.getInfo() : {};
+          const res = await apiRequest("/api/biometric/hardware/connect", {
+            method: "POST",
+            body: JSON.stringify({
+              device_name: "Serial Optical Fingerprint Sensor",
+              transport: "WebSerial",
+              vendor_id: info.usbVendorId ? `0x${info.usbVendorId.toString(16).padStart(4, "0")}` : null,
+              product_id: info.usbProductId ? `0x${info.usbProductId.toString(16).padStart(4, "0")}` : null,
+            }),
+          });
+          if (typeof updateLiveScannerIndicator === "function") updateLiveScannerIndicator(res.hardware_sdk);
+          showToast("External serial fingerprint sensor connected live.");
+          renderBiometricView();
+        } catch (err) {
+          const msg = (err && err.name === "NotFoundError") ? "No serial scanner port selected." : ((err && err.message) || "Serial scanner pairing failed.");
+          if (hwFeedback) hwFeedback.textContent = msg;
+        }
+      });
+    }
+
+    const probeBtn = document.getElementById("probeSdkBridgeBtn");
+    if (probeBtn) {
+      probeBtn.addEventListener("click", async () => {
+        const epInput = document.getElementById("hwSdkEndpointInput");
+        const endpoint = (epInput ? epInput.value : "").trim();
+        if (!endpoint) {
+          showToast("Enter a local vendor SDK URL first (e.g. http://127.0.0.1:11100).", true);
+          return;
+        }
+        probeBtn.disabled = true;
+        probeBtn.textContent = "Probing...";
+        try {
+          const res = await apiRequest("/api/biometric/hardware/probe", {
+            method: "POST",
+            body: JSON.stringify({ sdk_endpoint: endpoint }),
+          });
+          if (res.connected) {
+            if (typeof updateLiveScannerIndicator === "function") updateLiveScannerIndicator(res.hardware_sdk);
+            showToast("External vendor biometric SDK bridge connected live!");
+            renderBiometricView();
+          } else {
+            const msg = (res.probe && res.probe.detail) || "External biometric SDK endpoint did not respond.";
+            if (hwFeedback) hwFeedback.innerHTML = `<span style="color:#b45309;">${escapeHtml(msg)}</span>`;
+            showToast(msg, true);
+          }
+        } catch (err) {
+          if (hwFeedback) hwFeedback.innerHTML = `<span style="color:#dc2626;">${escapeHtml(err.message)}</span>`;
+          showToast(err.message, true);
+        } finally {
+          probeBtn.disabled = false;
+          probeBtn.textContent = "Probe Local SDK";
+        }
+      });
+    }
+
+    const disconnectBtn = document.getElementById("disconnectScannerBtn");
+    if (disconnectBtn) {
+      disconnectBtn.addEventListener("click", async () => {
+        try {
+          const res = await apiRequest("/api/biometric/hardware/disconnect", { method: "POST" });
+          if (typeof updateLiveScannerIndicator === "function") updateLiveScannerIndicator(res.hardware_sdk);
+          showToast("External hardware scanner disconnected. Returned to Simulation Mode.");
+          renderBiometricView();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+    }
 
     if (AppState.activeEmergencyContext) {
       document.getElementById("biometricEmergencyProfileMount").innerHTML =

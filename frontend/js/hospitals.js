@@ -361,10 +361,29 @@ async function renderSettingsView() {
           <div>
             <p style="font-size:0.88rem; line-height:1.7;">
               <strong>Application:</strong> ${escapeHtml(info.app_name)}<br/>
-              <strong>Database Engine:</strong> <code>${escapeHtml(info.database_mode.toUpperCase())}</code><br/>
+              <strong>Database Engine:</strong> <code>${escapeHtml(info.database_mode.toUpperCase())}</code>
+              ${
+                info.firebase_connected
+                  ? `<span class="badge badge-green" style="margin-left:6px;">Firebase Live${info.firebase_project_id ? ` (${escapeHtml(info.firebase_project_id)})` : ""}</span>`
+                  : `<span class="badge badge-amber" style="margin-left:6px;">Firebase Not Connected</span>`
+              }<br/>
               <strong>Field Encryption:</strong> ${escapeHtml(info.encryption_algorithm)}<br/>
               <strong>Biometric Policy:</strong> ${escapeHtml(info.biometric_storage_policy)}
             </p>
+            ${
+              info.database_error
+                ? `<div class="alert-banner red" style="margin-top:8px; font-size:0.8rem;">Database Error: ${escapeHtml(info.database_error)}</div>`
+                : ""
+            }
+            ${
+              info.firebase_connected && isAdmin()
+                ? `<button type="button" class="btn btn-primary btn-sm mt-16" id="syncSqliteToFirebaseBtn">Sync Local SQLite Records to Firebase Firestore</button>`
+                : !info.firebase_connected
+                  ? `<div class="alert-banner blue" style="margin-top:10px; font-size:0.8rem;">
+                      To keep all patient records permanently in Firebase Cloud Firestore, set <code>DB_MODE=firebase</code> and <code>FIREBASE_SERVICE_ACCOUNT_JSON</code> (or <code>FIREBASE_CREDENTIALS_PATH</code>) in Render / <code>.env</code>.
+                    </div>`
+                  : ""
+            }
           </div>
           <div class="alert-banner amber">
             <div>
@@ -390,6 +409,24 @@ async function renderSettingsView() {
           renderSettingsView();
         } catch (err) {
           showToast(err.message, true);
+        }
+      });
+    }
+
+    const syncFirebaseBtn = document.getElementById("syncSqliteToFirebaseBtn");
+    if (syncFirebaseBtn) {
+      syncFirebaseBtn.addEventListener("click", async () => {
+        syncFirebaseBtn.disabled = true;
+        syncFirebaseBtn.textContent = "Syncing to Firestore...";
+        try {
+          const res = await apiRequest("/api/settings/sync-sqlite-to-firebase", { method: "POST" });
+          const total = Object.values(res.migrated_rows || {}).reduce((a, b) => a + Number(b || 0), 0);
+          showToast(`Synced ${total} record(s) from SQLite to Firebase Firestore.`);
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          syncFirebaseBtn.disabled = false;
+          syncFirebaseBtn.textContent = "Sync Local SQLite Records to Firebase Firestore";
         }
       });
     }

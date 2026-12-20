@@ -2,6 +2,9 @@
 .env
 .env.local
 .env.*.local
+firebase-service-account.json
+*firebase-adminsdk*.json
+serviceAccountKey.json
 
 # Local SQLite Databases (contains user-registered clinical records)
 database/*.db

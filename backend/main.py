@@ -79,7 +79,12 @@ app.include_router(settings_routes.router)
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "app": settings.APP_NAME, "db_mode": db.db_mode}
+    return {
+        "status": "ok",
+        "app": settings.APP_NAME,
+        "db_mode": db.db_mode,
+        "firebase_connected": db.db_mode == "firebase" and db.firestore is not None,
+    }
 
 
 # Serve Frontend Static Assets & Pages

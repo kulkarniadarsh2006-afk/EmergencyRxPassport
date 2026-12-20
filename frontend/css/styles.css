@@ -447,6 +447,14 @@ button, input, select, textarea {
   color: var(--cyan-600);
   border: 1px solid #bae6fd;
   white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scanner-pill.hardware-live {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
 }
 
 .status-dot {
@@ -454,6 +462,17 @@ button, input, select, textarea {
   height: 8px;
   border-radius: 999px;
   background: #10b981;
+}
+
+.status-dot.live {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  animation: erxPulseDot 1.6s infinite;
+}
+
+@keyframes erxPulseDot {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.12); }
 }
 
 .status-dot.sim {

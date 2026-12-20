@@ -33,6 +33,91 @@ function navigateTo(view) {
   else if (view === "settings") renderSettingsView();
 }
 
+function updateLiveScannerIndicator(hw) {
+  const pill = document.getElementById("topbarScannerStatus");
+  if (!pill) return;
+  const connected = !!(hw && hw.connected);
+  if (connected) {
+    const devLabel = hw.device_name ? String(hw.device_name).slice(0, 26) : "External USB";
+    pill.classList.add("hardware-live");
+    pill.title = hw.message || "External Biometric Hardware Connected";
+    pill.innerHTML = `<span class="status-dot live"></span><span>HARDWARE: LIVE (${escapeHtml(devLabel)})</span>`;
+  } else {
+    pill.classList.remove("hardware-live");
+    pill.title = (hw && hw.message) || "Biometric Simulation Mode (Hardware Standby)";
+    pill.innerHTML = `<span class="status-dot sim"></span><span>SCANNER: SIMULATION</span>`;
+  }
+}
+
+async function refreshLiveScannerStatus() {
+  if (!AppState.token) return null;
+  try {
+    const st = await apiRequest("/api/biometric/status");
+    if (st && st.hardware_sdk) {
+      updateLiveScannerIndicator(st.hardware_sdk);
+    }
+    return st;
+  } catch (_) {
+    return null;
+  }
+}
+
+function initHardwareHotplugListeners() {
+  if (window._erxHardwareListenersBound) return;
+  window._erxHardwareListenersBound = true;
+
+  const pill = document.getElementById("topbarScannerStatus");
+  if (pill) {
+    pill.addEventListener("click", () => navigateTo("biometric"));
+  }
+
+  if (navigator.usb && typeof navigator.usb.addEventListener === "function") {
+    navigator.usb.addEventListener("connect", async (event) => {
+      const dev = event && event.device;
+      if (!dev) return;
+      try {
+        const res = await apiRequest("/api/biometric/hardware/connect", {
+          method: "POST",
+          body: JSON.stringify({
+            device_name: dev.productName || dev.manufacturerName || "USB Fingerprint Scanner",
+            transport: "WebUSB",
+            vendor_id: dev.vendorId ? `0x${dev.vendorId.toString(16).padStart(4, "0")}` : null,
+            product_id: dev.productId ? `0x${dev.productId.toString(16).padStart(4, "0")}` : null,
+            serial_number: dev.serialNumber || null,
+          }),
+        });
+        updateLiveScannerIndicator(res.hardware_sdk);
+        showToast(`External hardware connected live: ${res.hardware_sdk.device_name}`);
+        if (AppState.currentView === "biometric") renderBiometricView();
+      } catch (_) {}
+    });
+
+    navigator.usb.addEventListener("disconnect", async () => {
+      try {
+        const res = await apiRequest("/api/biometric/hardware/disconnect", { method: "POST" });
+        updateLiveScannerIndicator(res.hardware_sdk);
+        showToast("External USB biometric scanner disconnected.", true);
+        if (AppState.currentView === "biometric") renderBiometricView();
+      } catch (_) {}
+    });
+  }
+
+  if (navigator.serial && typeof navigator.serial.addEventListener === "function") {
+    navigator.serial.addEventListener("disconnect", async () => {
+      try {
+        const res = await apiRequest("/api/biometric/hardware/disconnect", { method: "POST" });
+        updateLiveScannerIndicator(res.hardware_sdk);
+        showToast("External serial biometric scanner disconnected.", true);
+        if (AppState.currentView === "biometric") renderBiometricView();
+      } catch (_) {}
+    });
+  }
+
+  window.setInterval(() => {
+    refreshLiveScannerStatus();
+  }, 12000);
+}
+
 async function renderDashboardView() {
   const container = document.getElementById("viewContainer");
   container.innerHTML = `<div class="card">Loading clinical telemetry command center...</div>`;
@@ -43,6 +128,7 @@ async function renderDashboardView() {
     const reg = data.recent_registrations || [];
     const idents = data.recent_identifications || [];
     const hw = data.scanner_status.hardware_sdk;
+    updateLiveScannerIndicator(hw);
     AppState.testingModeEnabled = data.testing_mode_enabled;
 
     container.innerHTML = `
@@ -127,8 +213,10 @@ async function renderDashboardView() {
             <div class="matrix-node-v" style="color:var(--cyan-600);">Simulation Ready</div>
           </div>
           <div class="matrix-node">
-            <div class="matrix-node-k">External USB SDK</div>
-            <div class="matrix-node-v">${hw.connected ? "Connected" : "Disconnected (Decoupled)"}</div>
+            <div class="matrix-node-k">External Hardware Scanner</div>
+            <div class="matrix-node-v" style="color:${hw.connected ? "#059669" : "inherit"};">
+              ${hw.connected ? `LIVE — ${escapeHtml(hw.device_name || "Connected")}` : "Standby (Disconnected)"}
+            </div>
           </div>
           <div class="matrix-node">
             <div class="matrix-node-k">At-Rest Encryption</div>
@@ -268,6 +356,8 @@ async function bootstrapApp() {
       window.location.href = "/login.html";
     });
 
+    initHardwareHotplugListeners();
+    refreshLiveScannerStatus();
     navigateTo("dashboard");
   } catch (err) {
     if (err && err.status === 401) {

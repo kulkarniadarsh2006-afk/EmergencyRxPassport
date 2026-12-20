@@ -7,11 +7,18 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from ai_agents.orchestrator import run_emergency_multi_agent_pipeline
 from backend.config import settings
 from backend.database import db
-from backend.schemas.biometric import SimulateIdentifyRequest
+from backend.schemas.biometric import (
+    HardwareScannerConnectRequest,
+    HardwareSdkProbeRequest,
+    SimulateIdentifyRequest,
+)
 from backend.security.audit import record_audit_log
 from backend.security.auth import get_current_user
 from backend.services.patient_service import get_patient_full_profile, list_patients
-from biometric.interface import ExternalHardwareScannerAdapter
+from biometric.interface import (
+    ExternalHardwareScannerAdapter,
+    probe_local_biometric_sdk_endpoint,
+)
 from biometric.simulation import (
     SimulatedBiometricScanner,
     get_isolated_sandbox_fixture,
@@ -31,10 +38,125 @@ def get_biometric_status(
         "biometric_enrollments", {"enrollment_status": "Enrolled"}
     )
     return {
+        "active_mode": "HARDWARE_CONNECTED" if hw.connected else "SIMULATION",
         "simulation": sim.__dict__,
         "hardware_sdk": hw.__dict__,
         "enrolled_patient_count": enrolled_count,
         "testing_mode_enabled": settings.TESTING_MODE_ENABLED,
+        "configured_sdk_endpoint": settings.BIOMETRIC_SDK_ENDPOINT,
+    }
+
+
+@router.post("/hardware/connect")
+def connect_hardware_scanner(
+    payload: HardwareScannerConnectRequest,
+    request: Request,
+    current_user: Dict[str, Any] = Depends(get_current_user),
+) -> Dict[str, Any]:
+    """Register a genuinely detected external USB/Serial fingerprint scanner or SDK bridge."""
+    adapter = ExternalHardwareScannerAdapter()
+    sdk_verified = False
+    if payload.verify_sdk_endpoint or payload.sdk_endpoint:
+        endpoint = (payload.sdk_endpoint or settings.BIOMETRIC_SDK_ENDPOINT or "").strip()
+        probe = probe_local_biometric_sdk_endpoint(endpoint)
+        if not probe["reachable"]:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=probe["detail"],
+            )
+        sdk_verified = True
+
+    hw = adapter.connect_device(
+        device_name=payload.device_name,
+        transport=payload.transport,
+        vendor_id=payload.vendor_id,
+        product_id=payload.product_id,
+        serial_number=payload.serial_number,
+        sdk_endpoint=payload.sdk_endpoint,
+        sdk_driver_verified=sdk_verified,
+        connected_by=current_user["full_name"],
+    )
+    record_audit_log(
+        action="BIOMETRIC_HARDWARE_CONNECTED",
+        resource_type="biometric",
+        user=current_user,
+        resource_id=hw.transport or "hardware",
+        details=f"Connected external scanner '{hw.device_name}' via {hw.transport} (sdk_verified={sdk_verified})",
+        request=request,
+    )
+    return {
+        "active_mode": "HARDWARE_CONNECTED" if hw.connected else "SIMULATION",
+        "hardware_sdk": hw.__dict__,
+    }
+
+
+@router.post("/hardware/probe")
+def probe_hardware_sdk_bridge(
+    payload: HardwareSdkProbeRequest,
+    request: Request,
+    current_user: Dict[str, Any] = Depends(get_current_user),
+) -> Dict[str, Any]:
+    """Probe an external local biometric SDK / RD Service endpoint and mark live ONLY if reachable."""
+    probe = probe_local_biometric_sdk_endpoint(payload.sdk_endpoint)
+    if not probe["reachable"]:
+        return {
+            "connected": False,
+            "probe": probe,
+            "hardware_sdk": ExternalHardwareScannerAdapter().get_status().__dict__,
+        }
+
+    hw = ExternalHardwareScannerAdapter().connect_device(
+        device_name=payload.device_name or "External Vendor SDK Scanner",
+        transport="Local SDK Bridge",
+        sdk_endpoint=payload.sdk_endpoint.strip(),
+        sdk_driver_verified=True,
+        connected_by=current_user["full_name"],
+    )
+    record_audit_log(
+        action="BIOMETRIC_SDK_BRIDGE_CONNECTED",
+        resource_type="biometric",
+        user=current_user,
+        resource_id="Local SDK Bridge",
+        details=f"Verified external biometric SDK endpoint: {payload.sdk_endpoint}",
+        request=request,
+    )
+    return {
+        "connected": True,
+        "probe": probe,
+        "hardware_sdk": hw.__dict__,
+    }
+
+
+@router.post("/hardware/heartbeat")
+def hardware_scanner_heartbeat(
+    current_user: Dict[str, Any] = Depends(get_current_user),
+) -> Dict[str, Any]:
+    """Update live heartbeat timestamp for an actively connected external scanner."""
+    hw = ExternalHardwareScannerAdapter().heartbeat()
+    return {
+        "active_mode": "HARDWARE_CONNECTED" if hw.connected else "SIMULATION",
+        "hardware_sdk": hw.__dict__,
+    }
+
+
+@router.post("/hardware/disconnect")
+def disconnect_hardware_scanner(
+    request: Request,
+    current_user: Dict[str, Any] = Depends(get_current_user),
+) -> Dict[str, Any]:
+    """Disconnect the external hardware scanner and return live status to Simulation Standby."""
+    hw = ExternalHardwareScannerAdapter().disconnect_device()
+    record_audit_log(
+        action="BIOMETRIC_HARDWARE_DISCONNECTED",
+        resource_type="biometric",
+        user=current_user,
+        resource_id="hardware",
+        details="Disconnected external hardware scanner session",
+        request=request,
+    )
+    return {
+        "active_mode": "SIMULATION",
+        "hardware_sdk": hw.__dict__,
     }
 
 

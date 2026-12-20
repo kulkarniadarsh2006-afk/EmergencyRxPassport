@@ -628,3 +628,136 @@ def test_ml_patient_importer_idempotent(client: TestClient):
     # All 100 are enrolled for simulated biometric identification
     cands = client.get("/api/biometric/enrolled-candidates", headers=p_headers).json()
     assert cands["total"] == 100
+
+
+def test_external_hardware_scanner_live_status(client: TestClient):
+    """Verify external hardware scanner connect, probe honesty, live status across routes, and disconnect."""
+    from biometric.interface import reset_hardware_scanner_state
+
+    reset_hardware_scanner_state()
+    paramedic_token = _login(client, "paramedic", settings.DEFAULT_PARAMEDIC_PASSWORD)
+    p_headers = {"Authorization": f"Bearer {paramedic_token}"}
+
+    # Starts disconnected
+    st0 = client.get("/api/biometric/status", headers=p_headers).json()
+    assert st0["active_mode"] == "SIMULATION"
+    assert st0["hardware_sdk"]["connected"] is False
+
+    # Probing an unreachable local SDK endpoint honestly returns connected=False
+    probe_res = client.post(
+        "/api/biometric/hardware/probe",
+        headers=p_headers,
+        json={"sdk_endpoint": "http://127.0.0.1:59999/rd/info"},
+    )
+    assert probe_res.status_code == 200
+    assert probe_res.json()["connected"] is False
+
+    # Register a genuine WebUSB hardware scanner session
+    conn_res = client.post(
+        "/api/biometric/hardware/connect",
+        headers=p_headers,
+        json={
+            "device_name": "SecuGen Hamster Pro 20",
+            "transport": "WebUSB",
+            "vendor_id": "0x1162",
+            "product_id": "0x2200",
+        },
+    )
+    assert conn_res.status_code == 200
+    conn_data = conn_res.json()
+    assert conn_data["active_mode"] == "HARDWARE_CONNECTED"
+    assert conn_data["hardware_sdk"]["connected"] is True
+    assert conn_data["hardware_sdk"]["device_name"] == "SecuGen Hamster Pro 20"
+    assert conn_data["hardware_sdk"]["sdk_driver_verified"] is False
+
+    # Dashboard reflects LIVE connected device too
+    dash = client.get("/api/dashboard/summary", headers=p_headers).json()
+    assert dash["scanner_status"]["active_mode"] == "HARDWARE_CONNECTED"
+    assert dash["scanner_status"]["hardware_sdk"]["connected"] is True
+
+    # Heartbeat preserves live state
+    hb = client.post("/api/biometric/hardware/heartbeat", headers=p_headers).json()
+    assert hb["hardware_sdk"]["connected"] is True
+
+    # Disconnect returns live state to Simulation standby
+    disc = client.post("/api/biometric/hardware/disconnect", headers=p_headers).json()
+    assert disc["active_mode"] == "SIMULATION"
+    assert disc["hardware_sdk"]["connected"] is False
+
+
+def test_firebase_firestore_database_adapter(monkeypatch):
+    """Verify Firebase Cloud Firestore CRUD, counter IDs, filter matching, and ordering via in-memory fake client."""
+    import backend.database as db_mod
+
+    store: dict = {}
+
+    class FakeSnap:
+        def __init__(self, col: str, doc_id: str, data):
+            self.id = doc_id
+            self._data = dict(data) if data is not None else None
+            self.exists = data is not None
+            self.reference = FakeDocRef(col, doc_id)
+
+        def to_dict(self):
+            return dict(self._data) if self._data is not None else None
+
+    class FakeDocRef:
+        def __init__(self, col: str, doc_id: str):
+            self.col = col
+            self.id = doc_id
+
+        def get(self, transaction=None):
+            return FakeSnap(self.col, self.id, store.get(self.col, {}).get(self.id))
+
+        def set(self, data: dict):
+            store.setdefault(self.col, {})[self.id] = dict(data)
+
+        def update(self, updates: dict):
+            store.setdefault(self.col, {})[self.id].update(updates)
+
+        def delete(self):
+            store.get(self.col, {}).pop(self.id, None)
+
+    class FakeCollection:
+        def __init__(self, name: str):
+            self.name = name
+
+        def document(self, doc_id: str):
+            return FakeDocRef(self.name, doc_id)
+
+        def stream(self):
+            return [FakeSnap(self.name, k, v) for k, v in store.get(self.name, {}).items()]
+
+    class FakeTransaction:
+        def set(self, ref: FakeDocRef, data: dict):
+            ref.set(data)
+
+    class FakeFirestore:
+        def collection(self, name: str):
+            return FakeCollection(name)
+
+        def transaction(self):
+            return FakeTransaction()
+
+    monkeypatch.setattr(db_mod, "firebase_firestore", type("FF", (), {"transactional": staticmethod(lambda fn: fn)})())
+    mgr = db_mod.DatabaseManager.__new__(db_mod.DatabaseManager)
+    mgr.db_mode = "firebase"
+    mgr.sqlite_path = db.sqlite_path
+    mgr.supabase = None
+    mgr.firestore = FakeFirestore()
+    mgr.firebase_project_id = "demo-emergencyrx-firebase"
+    mgr.db_error = None
+
+    mgr.init_schema()
+    u1 = mgr.insert_row("users", {"username": "admin", "is_active": 1})
+    u2 = mgr.insert_row("users", {"username": "paramedic", "is_active": True})
+    assert u1["id"] == 1
+    assert u2["id"] == 2
+    assert mgr.count_rows("users", {"is_active": True}) == 2
+    assert mgr.query_one("users", {"username": "paramedic"})["id"] == 2
+    ordered = mgr.query_all("users", order_by="id", desc=True)
+    assert [r["id"] for r in ordered] == [2, 1]
+    assert mgr.update_rows("users", {"id": 2}, {"is_active": False}) == 1
+    assert mgr.count_rows("users", {"is_active": True}) == 1
+    assert mgr.delete_rows("users", {"id": 1}) == 1
+    assert mgr.count_rows("users") == 1
